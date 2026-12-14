@@ -11,6 +11,7 @@ import KnowledgeTopBar from '@/components/knowledge-top-bar'
 import { getCountryAccent } from '@/lib/skin'
 import { getCityImagePath, getAttractionImagePath } from '@/lib/images'
 import { haversineKm } from '@/lib/geo'
+import { getCityCode } from '@/lib/quos-mapping'
 
 export default function CityPage() {
   const params = useParams()
@@ -36,6 +37,7 @@ export default function CityPage() {
   }
 
   const meta = cityMeta[cityId] || {}
+  const quosCode = getCityCode(city.name, city.nameEn)?.cityCode || ''
   const attractions = city.attractions || []
 
   // 城市库仅展示人工维护的景点数据（europe-travel.json），不合并导入解析出的实体。
@@ -104,6 +106,15 @@ export default function CityPage() {
               {city.name}
               {city.nameEn && (
                 <span className="text-lg md:text-xl font-normal ml-2" style={{ color: 'rgba(255,255,255,0.85)' }}>{city.nameEn}</span>
+              )}
+              {quosCode && (
+                <span
+                  className="text-xs md:text-sm font-mono font-semibold ml-2 px-2 py-0.5 rounded align-middle"
+                  style={{ background: 'rgba(255,255,255,0.16)', color: 'rgba(255,255,255,0.92)' }}
+                  title="QUOS 城市码"
+                >
+                  {quosCode}
+                </span>
               )}
             </h1>
             <p className="text-sm mb-4" style={{ color: 'rgba(255,255,255,0.75)' }}>
