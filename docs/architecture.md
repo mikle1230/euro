@@ -11,13 +11,13 @@
 | 路由 | 文件 | 说明 |
 |---|---|---|
 | `/` | `app/page.js` | 仅 `redirect('/knowledge')` —— **当前没有主页**（P1 重写为工作台） |
-| `/knowledge` | `app/knowledge/page.jsx` | 城市库首页；`ensureSeeded`、QUOS 国码反查、自定义城市 |
+| `/knowledge` | `app/knowledge/page.jsx` | 城市库首页；`ensureSeeded`、系统 国码反查、自定义城市 |
 | `/knowledge/[countryId]` | `.../[countryId]/page.jsx` | 国家页；`dynamic(() => import('@/components/country-map'), { ssr: false })` |
 | `/knowledge/[countryId]/[cityId]` | `.../[cityId]/page.jsx` | 城市页 |
 | `/knowledge/[countryId]/[cityId]/[attractionId]` | `.../[attractionId]/page.jsx` | 景点详情页 |
 | `/hotels` | `app/hotels/page.js` | 酒店库（`hotel-prices` 历史报价 + `hotel-recommend` 推荐库双数据源） |
 | `/mice` `/mice/[id]` | `app/mice/page.js` / `app/mice/[id]/page.js` | MICE 列表 / 详情 |
-| `/settings` | `app/settings/page.jsx` | QUOS 排序、API Token、数据备份导出/导入 |
+| `/settings` | `app/settings/page.jsx` | 类型排序、API Token、数据备份导出/导入 |
 | `/api/fx` | `app/api/fx/route.js` | 汇率服务端代理 → `v6.exchangerate-api.com`，读 `EXCHANGE_RATE_API_KEY` |
 
 已删除且不再存在：`/explore`、`/api/parse-itinerary`、`/api/reparse-itinerary`。
@@ -33,7 +33,7 @@
 - `exportAllData()` / `importAllData(data)` —— **当前唯一活消费者**：`app/settings/page.jsx` 的「数据备份」。打包 行程 + 实体 + 模板 为单个 JSON；导入时每条 item 过内部 `makeItem()` 归一化字段。
 - `getAllTemplates()` —— 内置 3 个模板（`tpl-classic-7` / `tpl-eastern-12` / `tpl-uk-5`），导出时排除。
 - `getQuotaWarning()` / `subscribeQuotaWarning(cb)` —— localStorage 写满告警。
-- `updateItem()` / `setDayChecked()` —— QUOS 勾选状态写入。
+- `updateItem()` / `setDayChecked()` —— 勾选状态写入。
 
 ⚠️ **现状**：`getQuotaWarning` / `subscribeQuotaWarning` / `updateItem` / `setDayChecked` **当前无任何界面消费者**（原宿主 `panel-views/quos-list.jsx` 已按 D1 删除）；保留是为了数据备份与 P2 复用。已删除的导出：解析导入、行程/天/条目增删、重命名、模板 CRUD、`useItineraries`。
 
@@ -65,7 +65,7 @@ item 由 `itinerary-store` 内部工厂 `makeItem()` 创建/归一化（导入�
 ## 模块地图（`src/lib`，22 个文件）
 
 **查询核心**
-- `quos-mapping.js`：QUOS 类型映射（12 类 `HTL/MTC/ENT/RST/GUI/FLT/DTR/OTR/DFR/OFR/LUG/OTH`）、免费判定、隐藏开关、城市码查找（中文/英文/别名/归一化/手工码）、QUOS 排序持久化。**全仓被引最多（7 处）**。纯函数、无 `'use client'`。
+- `quos-mapping.js`：服务类型映射（12 类 `HTL/MTC/ENT/RST/GUI/FLT/DTR/OTR/DFR/OFR/LUG/OTH`）、免费判定、隐藏开关、城市码查找（中文/英文/别名/归一化/手工码）、类型排序持久化。**全仓被引最多（7 处）**。纯函数、无 `'use client'`。
 - `data.js`：静态 JSON 查询层，读 `src/data/europe-travel.json`（**39 国 / 248 城 / 613 景点**）。`getCityById` / `getAttractionById` 走惰性 `Map` 索引（O(1)）；`getAllCitiesWithCoords` / `getAllAttractionsFlat` 结果缓存；`getCustomCities` / `saveCustomCities` 管自定义城市；`getStats` / `getCountryCoverImage`。
 - `hotel-prices.js`：供应商历史酒店报价查询（`hotel-prices.json`，€/人/月）。9 个导出：`getBookingInfo` / `getMonthFromDate` / `getHotelQuotes` / `getHotelQuotesOrAll` / `getQuoteRange` / `getQuoteRangeOrAll` / `findHotelQuote` / `searchHotelQuotes` / `getHotelQuoteCatalog`。
 - `hotel-recommend.js`：推荐酒店库（`hotel-recommendations.js`，€/晚），`recommendHotels` / `getHotelPriceRange` / `hasHotelData` / `getHotelCatalog` / `searchHotels`，re-export `COUNTRY_NAMES` / `COUNTRY_CURRENCIES`。
@@ -82,8 +82,8 @@ item 由 `itinerary-store` 内部工厂 `makeItem()` 创建/归一化（导入�
 - `quote-rates.js`：`QUOTE_RATES` 常数（保险 2.66 USD/人、前后夜 120 EUR、德 VAT 90.43 EUR、9 国路税 —— 仅 NO 有定案金额 380 NOK）。
 - `road-distance.js`：`estimateRoadKmFallback(a,b)` / `roadKmBetween(a,b)`（async OSRM）。⚠️ 被 `coach-plan.js` 依赖（`cfaa47b` 曾误判「零引用」），**不能删**。
 - `city-coords.js`：`getCityCoords(name)` → `[lat,lng]`（数据表 `src/data/city-coords.js`）。被 `road-distance.js` 与（已删的）`hotel-map.js` 引用。
-- `quos-rows.js`（92 行）：行程 → 扁平 QUOS 行派生（`buildQuosRows` / `quosSortKey` / `sortQuosRows` / `rowsForDay` / `fmtPrice` / `formatQuosRowsText`）。**当前无 src 消费者**（原宿主 `quos-list.jsx` 已按 D1 删除），仅测试引用；D1 后作为**契约参考实现**保留。
-- `item-name.js`：`getItemNameEn(item)`，仅被 `quos-rows.js` 引用。注意其链路第一段「AI nameEn」已退役，现实际只有「QUOS 标准名 → 实体库」两段可用。
+- `quos-rows.js`（92 行）：行程 → 扁平 系统 行派生（`buildQuosRows` / `quosSortKey` / `sortQuosRows` / `rowsForDay` / `fmtPrice` / `formatQuosRowsText`）。**当前无 src 消费者**（原宿主 `quos-list.jsx` 已按 D1 删除），仅测试引用；D1 后作为**契约参考实现**保留。
+- `item-name.js`：`getItemNameEn(item)`，仅被 `quos-rows.js` 引用。注意其链路第一段「AI nameEn」已退役，现实际只有「系统标准名 → 实体库」两段可用。
 - `api-config.js`：`getApiToken` / `setApiToken`（localStorage `euro-parse-token`）。**语义悬空**：唯一消费者 `settings/page.jsx` 还在，但 token 的下游 `/api/parse-itinerary` 已删。
 
 ## 数据资产（`src/data`）
@@ -134,7 +134,7 @@ JS：`hotel-recommendations.js`(68 城·772 家) / `attraction-details.js`(585) 
 
 - 改免费/收费判定 → 只动 `quos-mapping.js` 的 `isFreeItem`。
 - 改固定费率 → 只动 `lib/quote-rates.js`。
-- 改报价规则 / LDC 判定 / QUOS 映射 / 费率 / 酒店价 → 跑 `npm test`。
+- 改报价规则 / LDC 判定 / 系统 映射 / 费率 / 酒店价 → 跑 `npm test`。
 - 改 item 字段 → 同步 `itinerary-store.js` 的 `makeItem()`。
 - 数据更新脚本在本机不可复现（仓库根无 `Cities.xlsx` / `hotel list.xlsx`，脚本指向 KT 目录或 Windows 路径）→ 数据改动只能手工或换机时注意。
 - 纯函数库不加 `'use client'`。

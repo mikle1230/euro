@@ -1,6 +1,6 @@
-// QUOS 条目派生（单一实现）
+// 条目派生（单一实现）
 //
-// 行程 → 扁平 QUOS 行（带天号 / 天 id / 城市码 / QUOS 类型 / 英文名）。
+// 行程 → 扁平 系统 行（带天号 / 天 id / 城市码 / 服务类型 / 英文名）。
 // 这段推导原先内联在 panel-views/quos-list.jsx；刀3 的「段抽屉」要按天展示同一批条目，
 // 故抽成本模块（纯函数、无 localStorage 依赖），quos-list 与 segment-drawer **共用同一份** ——
 // 不新写第二套条目推导。
@@ -8,7 +8,7 @@
 // 口径（与改动前的 quos-list 完全一致，勿改）：
 //   · 酒店项归「当晚过夜城市」（finalCityName 优先）：第4天巴黎→日内瓦火车、住日内瓦 → 酒店按日内瓦报价；
 //   · cityCode/countryCode 优先级：item 自带 → （酒店）过夜城市 → 当天城市 → 城市码表；
-//   · nameEn 走 item-name.js（AI nameEn → QUOS 标准名 → 实体库）；
+//   · nameEn 走 item-name.js（AI nameEn → 系统标准名 → 实体库）；
 //   · 过滤走 quos-mapping.shouldHideItem（免费/用餐/景点/内陆交通）。
 import { getQUOSType, getCityCode, shouldHideItem } from './quos-mapping.js'
 import { getItemNameEn } from './item-name.js'
@@ -23,7 +23,7 @@ export const QUOS_ROW_FILTER_DEFAULTS = {
   hideInlandTransit: true,
 }
 
-// 行程 → 扁平 QUOS 行。过滤项之外的字段原样带出（price/notes/quoteOrder/时间等）。
+// 行程 → 扁平 系统 行。过滤项之外的字段原样带出（price/notes/quoteOrder/时间等）。
 export function buildQuosRows(itinerary, filters = QUOS_ROW_FILTER_DEFAULTS) {
   const rows = []
   const opts = { ...QUOS_ROW_FILTER_DEFAULTS, ...filters }
@@ -54,7 +54,7 @@ export function buildQuosRows(itinerary, filters = QUOS_ROW_FILTER_DEFAULTS) {
   return rows
 }
 
-// 报价注入项（保险/用车）优先排序：quoteOrder 越小越靠前；无 quoteOrder 按 QUOS 顺序回退
+// 报价注入项（保险/用车）优先排序：quoteOrder 越小越靠前；无 quoteOrder 按 排序回退
 export function quosSortKey(row, order = []) {
   return row.quoteOrder ?? (100 + order.indexOf(row.quosCode))
 }
@@ -76,8 +76,8 @@ export function fmtPrice(row) {
   return `${symbol}${row.price}${unit}${row.quantity > 0 ? `×${row.quantity}` : ''}`
 }
 
-// 该天条目 → 纯文本（「复制全部条目」）：制表符分列，方便直接粘进 QUOS / 表格。
-// 列：QUOS 类型 / 国 / 城 / 项目英文名（无则中文名）/ 备注
+// 该天条目 → 纯文本（「复制全部条目」）：制表符分列，方便直接粘进 系统 / 表格。
+// 列：服务类型 / 国 / 城 / 项目英文名（无则中文名）/ 备注
 export function formatQuosRowsText(day, rows) {
   const num = day?.dayNumber
   const header = `D${num}${day?.cityName ? ` · ${day.cityName}` : ''}`

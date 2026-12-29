@@ -1,25 +1,25 @@
-# QUOS 录入清单视图 — 设计规格
+# 报价录入清单视图 — 设计规格
 
 ## Context
 
-用户从客户获取旅游产品文档 → AI 解析为结构化行程 → 对照列表手动录入 QUOS 报价系统。当前 DayDetail 的卡片式视图适合浏览行程，但不适合逐行对照录入。需要一个紧凑的表格视图，带 QUOS 编码、国家/城市代码、排序配置。
+用户从客户获取旅游产品文档 → AI 解析为结构化行程 → 对照列表手动录入 报价系统。当前 DayDetail 的卡片式视图适合浏览行程，但不适合逐行对照录入。需要一个紧凑的表格视图，带 系统 编码、国家/城市代码、排序配置。
 
 ## 核心需求
 
 1. 紧凑表格视图，每行一个项目，信息密度高
-2. 默认按天顺序排列，可切换按 QUOS 类型分组
-3. 每行显示：QUOS 类型 | 国家码 | 城市码 | 项目名称(中+英) | 时间 | 收费/免费 | 预估费用 | 数量 | 备注
-4. 用户可自定义 12 种 QUOS 类型的排序（默认 HTL→MTC→ENT→RST→GUI→FLT→DTR→OTR→DFR→OFR→LUG→OTH）
-5. QUOS 类型自动映射，可手动下拉调整
+2. 默认按天顺序排列，可切换按 服务类型分组
+3. 每行显示：服务类型 | 国家码 | 城市码 | 项目名称(中+英) | 时间 | 收费/免费 | 预估费用 | 数量 | 备注
+4. 用户可自定义 12 种 服务类型的排序（默认 HTL→MTC→ENT→RST→GUI→FLT→DTR→OTR→DFR→OFR→LUG→OTH）
+5. 服务类型自动映射，可手动下拉调整
 6. 国家/城市码从 KT Cities.xlsx 自动匹配
 7. 景点英文名优先 KT 巴黎景点标准名
 8. 支持隐藏免费项目
 
 ## 数据来源
 
-### QUOS 类型映射（通用 type → QUOS code）
+### 服务类型映射（通用 type → 系统 code）
 
-| 通用 type | QUOS Code | 说明 |
+| 通用 type | 系统 Code | 说明 |
 |-----------|-----------|------|
 | hotel | HTL | 酒店住宿 |
 | transport (bus) | MTC | 大巴接送 |
@@ -34,7 +34,7 @@
 | luggage | LUG | 行李服务 |
 | other | OTH | 其他 |
 
-映射函数在 `src/lib/quos-mapping.js`，返回 QUOS code。对于边界情况（如 transport 需区分 day/overnight、train/ferry），AI prompt 增加 `transportSubtype` 字段辅助判断。
+映射函数在 `src/lib/service-mapping.js`，返回 系统 code。对于边界情况（如 transport 需区分 day/overnight、train/ferry），AI prompt 增加 `transportSubtype` 字段辅助判断。
 
 ### 国家/城市码
 
@@ -86,7 +86,7 @@ HTL — Hotel (2项)
 ...
 ```
 
-### QUOS 类型排序设置
+### 服务类型排序设置
 
 清单顶部 `⚙️ 排序设置` 按钮 → 弹出小面板，12 种类型可拖拽排序。存入 `localStorage` key `euro-quos-order`。
 
@@ -99,10 +99,10 @@ HTL → MTC → ENT → RST → GUI → FLT → DTR → OTR → DFR → OFR → 
 
 | 文件 | 操作 | 说明 |
 |------|------|------|
-| `src/lib/quos-mapping.js` | 新增 | QUOS 类型映射 + 城市码匹配 + 排序配置读写 |
+| `src/lib/service-mapping.js` | 新增 | 服务类型映射 + 城市码匹配 + 排序配置读写 |
 | `src/data/quos-cities.json` | 新增 | Cities.xlsx 预编译 JSON |
 | `scripts/build-quos-cities.js` | 新增 | 构建脚本（一次性） |
-| `src/components/panel-views/quos-list.jsx` | 新增 | QUOS 清单表格组件 |
+| `src/components/panel-views/service-list.jsx` | 新增 | 系统 清单表格组件 |
 | `src/components/panel-views/day-detail.jsx` | 修改 | 顶部增加视图切换按钮 |
 | `src/app/api/parse-itinerary/route.js` | 修改 | prompt 增加 `transportSubtype` 字段（区分 day/overnight, train/ferry） |
 | `src/lib/itinerary-store.js` | 修改 | `importItinerary` 保存 `transportSubtype` 字段 |
@@ -121,6 +121,6 @@ HTL → MTC → ENT → RST → GUI → FLT → DTR → OTR → DFR → OFR → 
 2. Cities.xlsx 预编译 JSON 生成正确
 3. 导入行程 → 清单视图显示正确列
 4. 按天/按类型切换正常
-5. QUOS 类型下拉可手动修改
+5. 服务类型下拉可手动修改
 6. 排序设置可拖拽调整，刷新后保留
 7. 隐藏免费项目正常工作

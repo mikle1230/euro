@@ -1,6 +1,6 @@
 // 国家库 ID -> ISO 3166-1 alpha-2 二字码（用于国旗文件名 /flags/{iso}.svg）。
 // 纯数据，无副作用；服务端 / 客户端通用（勿加 'use client'）。
-// 注意：country-meta.json 的 abbr 部分用的是 QUOS/展示码（united-kingdom -> UK），
+// 注意：country-meta.json 的 abbr 部分用的是 系统/展示码（united-kingdom -> UK），
 // 而国旗文件名必须用 ISO 码（UK 的 ISO 是 GB），所以这里显式维护国家 ID -> ISO 映射。
 const COUNTRY_ISO = {
   'united-kingdom': 'gb',

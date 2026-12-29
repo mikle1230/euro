@@ -105,13 +105,13 @@ export default function HotelDetailPage({ params }) {
               tours.map((t) => (
                 <div key={t}>
                   <div className="e-uline"><span>团号</span><b>{t}</b><span>Package</span><span>{h.package || 'Standard'}</span></div>
-                  <div className="e-uline"><span>来源</span><b>QUOS 资源</b><span>价格</span><span>{h.lastPriceRaw ? '€' + h.lastPriceRaw : '待定'}</span></div>
+                  <div className="e-uline"><span>来源</span><b>资源库</b><span>价格</span><span>{h.lastPriceRaw ? '€' + h.lastPriceRaw : '待定'}</span></div>
                   <div className="e-uline"><span>晚数</span><b>{h.nights ? h.nights + ' 晚' : '—'}</b><span>P / G</span><span>{h.pg || '—'}</span></div>
                 </div>
               ))
             ) : (
               <div className="e-uline" style={{ gridTemplateColumns: '1fr' }}>
-                <span>来源：AI 推荐 / 价格库备选，没有 QUOS 使用记录。</span>
+                <span>来源：AI 推荐 / 价格库备选，没有 使用记录。</span>
               </div>
             )}
           </div>

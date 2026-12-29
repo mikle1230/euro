@@ -45,8 +45,8 @@ export const CITY_CODE_ALIASES = {
   '乌尔维克': 'Ulvik',
   '布里姆内斯': 'Brimnes',
   '万塔': 'Vantaa',
-  'Tørvikbygd': 'Torviksbygd', // 挪威峡湾 Jondal↔Tørvikbygd 渡轮；QUOS 把该地拼作 Torviksbygd（码 TVB）
-  // 挪威新增城市（英文名用 QUOS 码表里的拼写，保证能查到码）
+  'Tørvikbygd': 'Torviksbygd', // 挪威峡湾 Jondal↔Tørvikbygd 渡轮；系统 把该地拼作 Torviksbygd（码 TVB）
+  // 挪威新增城市（英文名用 城市码表里的拼写，保证能查到码）
   '塞尼亚岛': 'Senja',
   '罗弗敦小镇': 'Lofoten Islands',
   '罗弗敦群岛': 'Lofoten Islands',

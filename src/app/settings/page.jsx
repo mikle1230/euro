@@ -10,7 +10,7 @@ import { toast } from '@/components/toast'
 // 设置页不属于任何国家 → 面板左侧色条用深墨（--e-ink），不借用国家色。
 // 只换衣服：控件、字段与行为（导出/导入/排序/保存/Token）一个不动。
 
-// QUOS 类型排序（设置页内联卡片）：行程详情按此顺序排列
+// 服务类型排序（设置页内联卡片）：行程详情按此顺序排列
 function QUOSSortSection() {
   const [order, setOrder] = useState(() => getQUOSOrder())
 
@@ -30,13 +30,13 @@ function QUOSSortSection() {
 
   const save = () => {
     saveQUOSOrder(order)
-    toast('已保存 QUOS 排序（重新进入行程详情生效）', 'success')
+    toast('已保存 类型排序（重新进入行程详情生效）', 'success')
   }
 
   return (
     <div className="e-panel mt-4">
       <div className="e-panel-head">
-        <h2>QUOS 类型排序</h2>
+        <h2>服务类型排序</h2>
         <span className="e-panel-no">02</span>
       </div>
       <p className="text-xs mb-3" style={{ color: 'var(--text-tertiary)' }}>
@@ -82,7 +82,7 @@ function QUOSSortSection() {
   )
 }
 
-// 设置页：数据备份 + QUOS 排序 + 解析 API Token。
+// 设置页：数据备份 + 类型排序 + 解析 API Token。
 // 后续设置项（默认语言等）继续往这里加。
 export default function SettingsPage() {
   const backupFileRef = useRef(null)
@@ -172,7 +172,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        {/* QUOS 类型排序 */}
+        {/* 服务类型排序 */}
         <QUOSSortSection />
 
         <p className="text-xs mt-6" style={{ color: 'var(--text-tertiary)' }}>

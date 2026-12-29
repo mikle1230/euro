@@ -1,5 +1,5 @@
 // 自动生成：scripts/build-city-hints.js —— 勿手改
-// 常用欧洲城市 QUOS 码表（来自 src/data/quos-cities.json）
+// 常用欧洲城市 城市码表（来自 src/data/quos-cities.json）
 // 用途：SYSTEM_PROMPT 附此表，AI 解析时直接输出 day.cityCode/countryCode
 export const CITY_HINTS = [
   {

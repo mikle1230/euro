@@ -24,7 +24,7 @@
 - **存档**:原件 references/euro/Iceland-Parking-by-Geography-2026-09-03.xlsx;结构化数据 references/euro/iceland-parking-fees-2026-09.md(9 大区域全表)。
 - **要点**:计价 per bus/group(ISK),按座位分档(1-19/30-39/40-49/50-57/58-69);产品名除机场外统一 "Reykjavik-[Region]-Parking Fee";景区停车费可随时无预警变动。
 - **颜色标注官方含义**(Melissa Yung 2026-09-03 邮件原文):黄=产品归档(Hotel Arnarstapi)/ 红=一般涨价 / 红=Geysir 有效期变更 2027-01-01→2028-04-30(起始日不确定,最可能 2027 年开始)/ 绿=新增停车费 / 蓝=价格不变、有效期延至 2028-04-30。
-- **⚠️ 重要提示**(Melissa + Mona Zhao 均强调):本表**仅作参考**(帮 Sales/Quoter 按区域地点识别停车费),**不持续更新**——报价/录入**始终以 DOS/QUOS 当期价格为准**。
+- **⚠️ 重要提示**(Melissa + Mona Zhao 均强调):本表**仅作参考**(帮 Sales/Quoter 按区域地点识别停车费),**不持续更新**——报价/录入**始终以 DOS/系统 当期价格为准**。
 - **2026-09-03 版变更**:涨价(Bruarhlod/Geysir 大巴9657/Reykjadalur/Jokulsarlon/Skaftafell/Landmannalaugar 大涨/Urridafoss/Dynjandi);新增收费 Malarrif(原 No fee→4440/8325);归档取消 Hotel Arnarstapi;Geysir 有效期特殊 2027-01-01 起。
 
 ### 2026-09-07 #4 — 冰岛停车费·中文译名对照表(与 #3 配套)
@@ -40,7 +40,7 @@
 - **存档**:原件 references/euro/LDC-Summer-2026-CN-ACTIVE.xlsx;结构化全表 references/euro/ldc-rates-summer-2026.md(含与代码的逐项对照)。
 - **要点**:标准车 40-54 座 ≤48 客;夏季价 01APR-31OCT;含司机餐/多数路桥/VAT(德国 VAT 除外);意大利单国 IT ROM 590、葡萄牙 580、伊比利亚 590(BCN 630)、法国 750、瑞士 CHF880、德国 NGS 630/GLS 800、荷比卢 740、UK £720(lon-lon 700)等。
 - **代码对照结论**:主要欧元区 Mono 费率与 ldc-mapping.js **一致**;缺口在**北欧单国(DK/SE/NO/FI,本币计价 DKK/SEK/NOK/EUR)**与 **EMPTY RUN 详细阶梯**(各区域不同)。改代码时优先补。
-- **⚠️ 版本状态**:2026-09-07 部门例会确认此表有**版本问题待更新**(Tony 去要新表)——改代码前确认是否已有新版。图例:绿=已进 QUOS/红=建议未进/紫=仅 guideline/灰=移除。
+- **⚠️ 版本状态**:2026-09-07 部门例会确认此表有**版本问题待更新**(Tony 去要新表)——改代码前确认是否已有新版。图例:绿=已进 系统/红=建议未进/紫=仅 guideline/灰=移除。
 
 ### 2026-09-08 #6 — 用车知识问答手册(euro 项目 Coach Knowledge 重建理解)
 
@@ -53,12 +53,12 @@
 
 - **观鲸**:从**雷克雅未克旧港(Reykjavík Old Harbour)**出发,前往**法赫萨湾(Faxaflói Bay)**海上观鲸。
   - 出海港口:旧港距市区酒店很近,通常可**步行前往**或由导游安排接送。
-  - 运营公司:常见 **Elding** 和 **Special Tours** 等;**QUOS 系统直接搜供应商 `ELDING`**。
+  - 运营公司:常见 **Elding** 和 **Special Tours** 等;**系统 系统直接搜供应商 `ELDING`**。
 - **蓝湖(Blue Lagoon)**:指位于**雷克雅尼斯半岛(Reykjanes)格林达维克(Grindavík)**的**地热温泉**——不是普通的湖,是地热温泉景点。
   - 距雷克雅未克市区约 **39 公里**;距凯夫拉维克国际机场(KEF)仅约 **13 公里**。行程 D7 住机场酒店 → 去蓝湖很近,合理。
-  - 冬季水温约 **37-39°C**;常见门票套餐:**Comfort / Premium** 等。**QUOS 录入选供应商 `BLUE LAGOON` + 对应套餐**。
+  - 冬季水温约 **37-39°C**;常见门票套餐:**Comfort / Premium** 等。**报价录入选供应商 `BLUE LAGOON` + 对应套餐**。
 
-### 2026-09-08 #7 — DeepSeek 版 QUOS 业务知识总结(参考第二意见)
+### 2026-09-08 #7 — DeepSeek 版 系统 业务知识总结(参考第二意见)
 
 - **来源**:Michael 让 DeepSeek 总结的已知内容 md(2026-09-08 发来),存档 references/euro/deepseek-quos-knowledge-20260908.md。
 - **定性**:参考第二意见,**与代码/手册冲突处以 Michael 口述 + 官方表 + euro 代码为准**。逐条对照见 coach-knowledge-2026.md「DeepSeek 对照」。
@@ -81,7 +81,7 @@
 
 - **MHQ = Maarianhamina / Mariehamn 玛丽港**,奥兰群岛(Åland)首府,国家码 FI。euro 城市码表已有:Maarianhamina => { cityCode: MHQ, countryCode: FI }。
 - **背景**:赫尔辛基→斯德哥尔摩渡轮(Viking Line / Tallink Silja)必经奥兰靠港(玛丽港或 Långnäs)——免税销售的法律设计,非顺路。
-- **✅ 用户确认(2026-09-08)**:QUOS 系统把航线严谨表达为 `HEL-MHQ-STO`(标出经停港),但**对报价无影响**——只是服务选择时看到多一处名称,不需要为 MHQ 单独加项目/计费。euro 处理渡轮段时把 HEL-STO 当直达即可。
+- **✅ 用户确认(2026-09-08)**:系统 系统把航线严谨表达为 `HEL-MHQ-STO`(标出经停港),但**对报价无影响**——只是服务选择时看到多一处名称,不需要为 MHQ 单独加项目/计费。euro 处理渡轮段时把 HEL-STO 当直达即可。
 
 ### 2026-09-08 #10 — KT 团名规范 + 报价练习(UTOUR WIN 14D NE CPH/STO)
 
@@ -152,9 +152,9 @@
 - 关键校准点:冰岛 TEITUR 3天 54,222 / 4天 72,297 ISK;挪威 GLS ER 档(200-500)≠ 斯堪的纳维亚 NGS ER 档(200-600);Øresund 桥单程 244.88 / 12h往返 340.43 EUR。
 - 已挂 euro rules-log 🟡待统一修改参考。
 
-### 2026-09-09 #16 — 北欧主要城市 QUOS 酒店收集完成(7+1 城)
+### 2026-09-09 #16 — 北欧主要城市 系统 酒店收集完成(7+1 城)
 
-- 用户批量截图 QUOS 酒店下拉(9/8-9/9),全部存档 references/euro/nordic-bid-hotels-2026-09.md:
+- 用户批量截图 系统 酒店下拉(9/8-9/9),全部存档 references/euro/nordic-bid-hotels-2026-09.md:
   冰岛(雷克雅未克/Hella/Höfn/Keflavik/Vík)、赫尔辛基、Turku、塔林、斯德哥尔摩、哥本哈根、奥斯陆、卑尔根。
 - 合计系统可见 ~350 家,euro 酒店库欠缺 ~197 家(冰岛 ~43、斯德哥尔摩 52、赫尔辛基 24、奥斯陆 32、哥本哈根 31、卑尔根 20、塔林 11、Turku 6 等)。
 - **待办**:等 Michael 说"更新 euro 酒店库"时一次性补齐(建议按城市分批,冰岛/斯德哥尔摩优先)。
@@ -190,7 +190,7 @@
 - **适用范围**:**仅限阿克雷里(Akureyri)起止**的邮轮业务/乘客服务。
 - **服务内容**:车辆、导游(**不可单独订**,必须配 SBA 大巴、邮轮业务产品)、司机兼导游(≤19 座)。
 - **价格有效期**:2027-05-01 ~ 2027-09-30;**邮轮业务车价高于普通非邮轮业务**。
-- **状态**:DOS 已可用,QUOS 即将可见。
+- **状态**:DOS 已可用,系统 即将可见。
 - **⚠️ 关键边界(Melissa 原文强调)**:所有**雷克雅未克起止**的 LT/LDC 大巴服务仍由 **TEITUR** 执行,**不是 SBA**。
 - **对 euro 意义**:冰岛用车 = 南部/环线(雷克雅未克起止)→ TEITUR;北部阿克雷里邮轮 → SBA(CPHMTC2192)。改冰岛支持时注意区分地域+业务类型。
 

@@ -3,7 +3,7 @@
 > 用途：沉淀北欧（斯堪的纳维亚 / 波罗的海）行程的**报价注入与录入规则**，供后续指导用户操作与 AI 解析。
 > 数据来源：KuoniTumlare「Tour Maker」练习副本团号 **BJSJ.H00005**（30 + 1 人，报价币种 EUR）。
 > 日期（如 301026）为模拟练习数据，**重点学逻辑与规则，勿套用具体日期**。
-> 相关实现模块：`coach-plan.js`（报价注入）、`ldc-mapping.js`（LDC 供应商判定）、`quos-mapping.js`（12 种 QUOS 服务）、`prompt.js`（AI 解析提示词）。
+> 相关实现模块：`coach-plan.js`（报价注入）、`ldc-mapping.js`（LDC 供应商判定）、`quos-mapping.js`（12 种 服务）、`prompt.js`（AI 解析提示词）。
 
 ---
 
@@ -14,7 +14,7 @@
 - **路线**：北京(BJS) → 斯德哥尔摩(STO) → 赫尔辛基(HEL) → 塔林(TLL) → 挪威峡湾(BNM/ULV) → 奥斯陆(OSL) → 哥本哈根(CPH)
 - **报价币种**：EUR（保险另按 USD）
 
-> 塔林 QUOS 码 = **TLL**（TLX 是内部员工数据库专用码，勿用）。万塔 = **VAT**（赫尔辛基机场城市，国家 FIN）。
+> 塔林 城市码 = **TLL**（TLX 是内部员工数据库专用码，勿用）。万塔 = **VAT**（赫尔辛基机场城市，国家 FIN）。
 
 ---
 
@@ -34,7 +34,7 @@
   - `DFR`：包价如 `Deck place`（甲板位）。
 - 例（Day 2，HEL⇄STO 跨海）：`OFR A2 - Seaside Standard (Viking Line)`、`OFR B-Class / inside (Viking Line)`、`DFR Deck place (Viking Line)`。
 
-> 区分：`OFR`=Overnight Ferry（过夜渡轮），`DFR`=Day Ferry（白班渡轮），两者是不同 QUOS 服务类型，不可混为一条。
+> 区分：`OFR`=Overnight Ferry（过夜渡轮），`DFR`=Day Ferry（白班渡轮），两者是不同 服务类型，不可混为一条。
 
 ---
 

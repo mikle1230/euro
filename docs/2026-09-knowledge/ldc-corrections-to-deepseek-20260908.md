@@ -1,4 +1,4 @@
-# LDC/QUOS 用车知识纠偏(给 DeepSeek 同步 + euro 待办)
+# LDC/系统 用车知识纠偏(给 DeepSeek 同步 + euro 待办)
 
 > 日期:2026-09-08 | 基准:euro 项目代码 + KT 官方《LDC Summer 2026 CN ACTIVE》+ Michael 口述
 > 用途:① 转发给 DeepSeek 同步;② euro 项目"待集中修改"清单依据

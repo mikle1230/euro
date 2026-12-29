@@ -41,7 +41,7 @@ export const QUOTE_RATES = {
   //    无出处的参考价写进 `note` 供录入时参考，**不自动计入报价**。
   //    出处：`src/data/ancillary-fees.js`（LDC 2025 Onwards Refundable List Ancillary - quotable）。
   roadTax: {
-    // 挪威：Michael 定案 2026-09-17 —— QUOS 条目即写 380 NOK/天
+    // 挪威：Michael 定案 2026-09-17 —— 条目即写 380 NOK/天
     NO: { name: 'LDC路税', price: 380, currency: 'NOK', note: 'LDC路税 380 NOK/天' },
     CH: { name: 'LDC路税', note: 'LDC路税（金额待实填；LDC 附表 SWISS ROAD TAX €25/天，限非瑞士供应商）' },
     DE: { name: 'LDC路税', note: 'LDC路税（金额待实填；德国另按天注入 GERMAN VAT）' },

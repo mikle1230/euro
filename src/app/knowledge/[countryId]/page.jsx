@@ -57,13 +57,13 @@ export default function CountryPage() {
   const intro = COUNTRY_INTROS[countryId] || country.description || ''
   const info = COUNTRY_INFO[countryId]
 
-  // 国家 QUOS 二字码：取该国任一城市反查
+  // 国家 国家二字码：取该国任一城市反查
   let countryCode = ''
   for (const city of cities) {
     countryCode = getCityCode(city.name, city.nameEn)?.countryCode || ''
     if (countryCode) break
   }
-  // 首都：英文名 + QUOS 三字码（首都一般在 europe-travel 城市列表内；英文名兜底按码反查）
+  // 首都：英文名 + 城市三字码（首都一般在 europe-travel 城市列表内；英文名兜底按码反查）
   const capCity = cities.find((c) => c.name === info?.capital)
   const capCode = getCityCode(info?.capital, capCity?.nameEn)?.cityCode || ''
   const capEn = capCity?.nameEn || getCityEnglishName(capCode)

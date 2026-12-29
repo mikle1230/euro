@@ -5,7 +5,7 @@
 // 现存导出只服务两个调用方：
 //   · src/app/settings/page.jsx                —— exportAllData / importAllData（数据备份）、
 //                                                getQuotaWarning / subscribeQuotaWarning（写满告警）
-//   · src/components/panel-views/quos-list.jsx —— updateItem / setDayChecked（QUOS 勾选状态）
+//   · src/components/panel-views/quos-list.jsx —— updateItem / setDayChecked（勾选状态）
 // 已删除：解析导入、行程/天数/条目增删、重命名、模板 CRUD、useItineraries 等
 // —— 这些只为旧「行程工作台」（upload-modal / itinerary-list / explore）存在。
 

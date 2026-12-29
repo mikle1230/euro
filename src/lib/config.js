@@ -2,7 +2,7 @@ import { CURRENCY_SYMBOLS } from '../data/countries.js'
 
 const SITE = {
   name: 'Euro Atlas',
-  description: '欧洲旅行知识大全 — 按国家、城市、景点浏览。',
+  description: '世界旅游资源查询平台 — 城市、酒店、餐厅、景点、MICE 活动与系统代码一并查。',
   url: 'https://euro.831225.xyz',
 }
 

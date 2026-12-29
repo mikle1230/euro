@@ -168,7 +168,7 @@
 
 ---
 
-## 附:QUOS 系统雷克雅未克(IS/REK)酒店下拉全清单(2026-09-08 截图)
+## 附:系统 系统雷克雅未克(IS/REK)酒店下拉全清单(2026-09-08 截图)
 
 > 来源:KT 系统 Add Single Service,Service Type=HTL,City=IS/Reykjavik,Supplier Names 下拉。5 张截图拼接(下拉较长,此为可见部分,或有未滚动到的更多)。
 > 注意:部分条目带"VALID UNTIL/FROM"日期 = 换牌/改名衔接(如 ARNARHVOLL 老名到 30.04.26 → CENTER HOTELS ARNARHVOLL 从 01.05.26;MIDGARDUR 到 30.06.26 → MIDGARDUR BY CENTER HOTELS 从 01.05.26;BERJAYA → REYKJAVIK ASKJA (EX. BERJAYA NATURA))。录入用当前有效名。
@@ -213,7 +213,7 @@
 - ⚠️ 下拉未滚动到底,或有更多;且这是"雷克雅未克市区",凯夫拉维克机场区(KEF)另有一批(部分已在竞标清单)。
 - 更新 euro 酒店库时:雷克雅未克按此清单补;注意**换牌时间点**(VALID FROM/UNTIL)与**新旧名**(ARNARHVOLL/LAUGAVEGUR/GRANDI/MIDGARDUR 均经历过 Center Hotels 品牌统一)。
 
-### 冰岛其他城市 QUOS 酒店(2026-09-08 截图,各 3 家)
+### 冰岛其他城市 系统 酒店(2026-09-08 截图,各 3 家)
 
 #### Hella(IS/HEL)— euro 比对
 | 系统名 | euro库 | 备注 |
@@ -657,7 +657,7 @@
 
 > 小结:Malmö 可见 18 家,euro 已有 9、欠缺 9 家。改名:ELITE ESPLANADE(原 Renaissance)、BW PLUS PARK CITY MALMO(原 Park Inn by Radisson)、SCANDIC TRIANGELN(原 Hilton Malmö)。
 
-### 小镇 QUOS 酒店(2026-09-09 起收集)
+### 小镇 系统 酒店(2026-09-09 起收集)
 
 #### Voss(沃斯,NO/VOS)— 仅 4 家
 > 计价参考:FLEISCHERS 湖景房=标准房型,**强制含晚餐**。

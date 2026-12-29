@@ -1,18 +1,18 @@
-// 纯函数模块：类型映射 / 免费判定 / 城市代码查找 / QUOS 排序。
+// 纯函数模块：类型映射 / 免费判定 / 城市代码查找 / 类型排序。
 // 无 'use client' —— 服务端（route.js / coach-plan.js）与客户端均可 import，
 // localStorage 访问全部带 typeof window 守卫。
 //
-// ⚠️ QUOS 码注意（Cities.xlsx 有的城市有「多个码」，其中部分是内部/员工数据库专用码，
-//    绝不是 QUOS 码，切勿用于报价/行程）：
-//    - 塔林 Tallinn：QUOS 码 = TLL；TLX 是公司员工数据库专用码，不要用（只用 TLL）
-//    - 万塔 Vantaa：QUOS 码 = VAT（赫尔辛基机场城市），国家 FI
+// ⚠️ 城市码注意（Cities.xlsx 有的城市有「多个码」，其中部分是内部/员工数据库专用码，
+//    绝不是 城市码，切勿用于报价/行程）：
+//    - 塔林 Tallinn：城市码 = TLL；TLX 是公司员工数据库专用码，不要用（只用 TLL）
+//    - 万塔 Vantaa：城市码 = VAT（赫尔辛基机场城市），国家 FI
 import quosCities from '../data/quos-cities.json' with { type: 'json' }
 import quosAttractions from '../data/quos-attractions.json' with { type: 'json' }
 import { normalizeCityName as normCity } from './normalize.js'
 import { CITY_CODE_ALIASES as CITY_ALIASES } from '../data/city-aliases.js'
 import { MANUAL_CODES } from '../data/manual-codes.js'
 
-// ---- QUOS Type Definitions ----
+// ---- 系统 Type Definitions ----
 export const DEFAULT_QUOS_ORDER = [
   'HTL', 'MTC', 'ENT', 'RST', 'GUI',
   'FLT', 'DTR', 'OTR', 'DFR', 'OFR',
@@ -36,7 +36,7 @@ export const QUOS_LABELS = {
 
 const QUOS_ORDER_KEY = 'euro-quos-order'
 
-// Map generic item type (+ transportMode/transportSubtype) to QUOS code
+// Map generic item type (+ transportMode/transportSubtype) to 系统 code
 export function getQUOSType(item) {
   const type = item.type
 
@@ -178,7 +178,7 @@ export function getCityCode(cityName, englishName) {
   return null
 }
 
-// ---- Attraction English Name (QUOS standard) ----
+// ---- Attraction English Name (系统 standard) ----
 export function getAttractionNameEn(chineseName) {
   if (!chineseName) return ''
   // Priority 1: KT 巴黎景点.xlsx standard name

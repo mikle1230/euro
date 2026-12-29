@@ -1,9 +1,9 @@
-# Euro 欧洲旅游操作业务系统（QUOS）完整理解与知识库
+# Euro 欧洲旅游操作业务系统（系统）完整理解与知识库
 
 > 本文件旨在为 AI 助手（如 openclaw / DSH / Claude Code）提供完整的上下文支持，使其能够理解并执行欧洲地接社（DMC）行程的报价、系统录入（Tour Maker）、财务核算及相关自动化操作。所有规则均已根据用户实际操作和系统截图总结提炼。
 
 ## 1. 项目背景
-该业务系统（日常称为 QUOS 或 KT 系统）是用于管理欧洲多国定制团、系列团及单团（Ad-hoc）的底层操作平台。核心目标是：根据客户需求（PDF行程/需求单），在系统中查找对应的供应商、酒店、车辆，将服务录入系统，并最终计算出成本和对外报价。
+该业务系统（日常称为 系统 或 KT 系统）是用于管理欧洲多国定制团、系列团及单团（Ad-hoc）的底层操作平台。核心目标是：根据客户需求（PDF行程/需求单），在系统中查找对应的供应商、酒店、车辆，将服务录入系统，并最终计算出成本和对外报价。
 
 ## 2. 系统核心页面与操作流 (Workflow)
 操作员通常会遵循以下路径：
@@ -71,7 +71,7 @@
 
 ### 5.1 冰岛常用项目
 *   **供应商**：`TEITUR (LDC)`, `PARKING FEES ICELAND`, `BLUE LAGOON`, `ELDING` (观鲸), `ICELANDIA` (飞机残骸摆渡车)。
-*   **常用酒店参考（QUOS码）**：`FOSSHOTEL NUPAR`, `STRACTA`, `COURTYARD BY MARRIOTT REYKJAVIK`, `GRANDI BY CENTER HOTELS`, `BORGARNES`, `HOF`。
+*   **常用酒店参考（城市码）**：`FOSSHOTEL NUPAR`, `STRACTA`, `COURTYARD BY MARRIOTT REYKJAVIK`, `GRANDI BY CENTER HOTELS`, `BORGARNES`, `HOF`。
 *   **地区代称**：冰岛行程通常将住宿地点标注为“西部小镇”、“南部小镇”等。实际对应的城市为：
     *   西部小镇：博尔加内斯 (Borgarnes)
     *   南部小镇：海拉 (Hella)、霍尔斯沃德吕尔 (Hvolsvöllur)、维克 (Vík)、教堂镇 (Kirkjubæjarklaustur)

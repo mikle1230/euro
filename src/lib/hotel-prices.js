@@ -8,7 +8,7 @@ import hotelPriceIntros from '../data/hotel-price-intros.json' with { type: 'jso
 import { HOTEL_BOOKING_MAP, hotelBookingKey } from '../data/hotel-booking-map.js'
 import { COUNTRY_NAMES } from '../data/countries.js'
 
-// QUOS 酒店名 → Booking 实际名称/链接。
+// 酒店代码名 → Booking 实际名称/链接。
 // 数据源（按优先级聚合）：
 //   1) hotel-booking-map.js 手动映射（name + link：用于补链接/纠正名称）
 //   2) hotel-prices.json 里该城市该酒店的 bookingName / link（来自 hotel list.xlsx 的「booking名称」列）

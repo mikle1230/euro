@@ -35,7 +35,7 @@ export default function KnowledgePage() {
   const stats = getStats()
   const countries = getAllCountries()
 
-  // 国家 QUOS 二字码：取该国任一城市反查（不依赖 country-meta 的旧 abbr，如 UK→GB 统一走 QUOS）
+  // 国家 国家二字码：取该国任一城市反查（不依赖 country-meta 的旧 abbr，如 UK→GB 统一走 系统）
   const countryCodes = {}
   for (const c of countries) {
     for (const city of c.cities) {
@@ -81,7 +81,7 @@ export default function KnowledgePage() {
     if (latN != null && (isNaN(latN) || latN < -90 || latN > 90)) return setFormError('纬度需在 -90~90 之间')
     if (lngN != null && (isNaN(lngN) || lngN < -180 || lngN > 180)) return setFormError('经度需在 -180~180 之间')
     const list = getCustomCities()
-    // 自动补齐 QUOS 码：保存时反查城市三字码 + 国家二字码（查不到留空，toast 提示）
+    // 自动补齐 城市码：保存时反查城市三字码 + 国家二字码（查不到留空，toast 提示）
     const codeInfo = getCityCode(cityZh.trim(), cityEn.trim()) || {}
     list.push({
       countryId: '',
@@ -103,8 +103,8 @@ export default function KnowledgePage() {
     resetForm()
     setRefresh((v) => v + 1)
     const codeSuffix = codeInfo.cityCode
-      ? `（QUOS：${codeInfo.cityCode}/${codeInfo.countryCode}）`
-      : '（未查到 QUOS 码，导出补丁时请附上城市码）'
+      ? `（城市码：${codeInfo.cityCode}/${codeInfo.countryCode}）`
+      : '（未查到 城市码，导出补丁时请附上城市码）'
     toast(`已添加「${cityZh.trim()}」到 ${countrySel}${codeSuffix}`, 'success')
   }, [countrySel, cityZh, cityEn, lat, lng, resetForm])
 

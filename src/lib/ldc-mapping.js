@@ -150,7 +150,7 @@ export const SUPPLIERS = {
 //   'fixed' —— 固定金额型 ER（纯固定区域，如瑞士/西西里）：命中 fixed 项直接给金额与币种，未命中不给价
 //   'none'  —— 无空驶费（葡萄牙/表外区域）
 // 任意 type 都可另挂 fixed: [...]（有固定对时优先命中，未命中再退回该区域原有算法，行为不变）：
-//   { from, to, price, currency, note } —— 城市对固定价（QUOS 城市码，**双向各写一条**，见 fixedBoth）
+//   { from, to, price, currency, note } —— 城市对固定价（城市码，**双向各写一条**，见 fixedBoth）
 //   { liveDays, price, currency, note } —— 按用天数的固定价（西西里：2 live days → 1 empty = €450）
 // 金额/币种一律照抄 LDC 表（references/euro/ldc-region-er-determination-2026-09.md §2），不四舍五入、不推算。
 // maxKmPerDay / excessPerKm：每日包公里数与超公里单价（表内数据，暂未在报价注入中计费）
@@ -294,7 +294,7 @@ export const ER_RULES = {
 }
 
 // 固定金额型 ER 匹配（ER_RULES[key].fixed）：
-//   城市对条目（from/to）—— 按 QUOS 城市码**精确方向**匹配（双向已在数据里各写一条）；
+//   城市对条目（from/to）—— 按 城市码**精确方向**匹配（双向已在数据里各写一条）；
 //   天数条目（liveDays）—— 按段内 live days 等值命中；
 //   未命中 / 缺城市码 / 缺天数 → 返回 null，调用方退回该区域原有算法（阶梯/次数/按公里），行为与加固定对之前完全一致。
 export function matchFixedEr(er, ctx = {}) {

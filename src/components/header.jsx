@@ -106,7 +106,7 @@ export default function Header() {
             MICE
           </Link>
         </nav>
-        {/* 设置入口已从顶栏去掉（2026-09-19 定）：/settings 页面仍在（数据备份 / QUOS 类型排序），
+        {/* 设置入口已从顶栏去掉（2026-09-19 定）：/settings 页面仍在（数据备份 / 服务类型排序），
             只是不再从导航暴露；要恢复入口把这段 Link 贴回即可。 */}
         <div className="flex items-center h-14 ml-1 sm:ml-3" style={{ color: 'var(--chrome-text)' }}>
           <ThemeToggle />

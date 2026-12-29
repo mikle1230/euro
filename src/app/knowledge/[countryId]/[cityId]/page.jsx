@@ -111,7 +111,7 @@ export default function CityPage() {
                 <span
                   className="text-xs md:text-sm font-mono font-semibold ml-2 px-2 py-0.5 rounded align-middle"
                   style={{ background: 'rgba(255,255,255,0.16)', color: 'rgba(255,255,255,0.92)' }}
-                  title="QUOS 城市码"
+                  title="城市码"
                 >
                   {quosCode}
                 </span>

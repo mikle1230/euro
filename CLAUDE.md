@@ -34,16 +34,16 @@ src/
     upload-modal.jsx                 # 导入弹窗（选文件 → 进度条 → 自动导入，无预览）
     panel-views/
       itinerary-list.jsx             # 行程列表 Tab（含 AI 反馈重解析、重命名、删除）
-      quos-list.jsx                  # 行程详情 Tab（QUOS 勾选录入，按天/按类型）
+      quos-list.jsx                  # 行程详情 Tab（勾选录入，按天/按类型）
   lib/
     data.js                          # 城市/景点数据查询（惰性 Map 索引）
     itinerary-store.js               # 响应式行程 store（useSyncExternalStore + localStorage）
     entity-store.js                  # 实体存储（localStorage euro-entities，内存缓存）
     config.js                        # SITE / 类型标签 / 地图常量 MAP（defaultZoom=4.5）
     prompt.js                        # AI 解析 system prompt（SYSTEM_PROMPT，附城市码表）
-    quos-mapping.js                  # QUOS 类型映射（12 种服务类型，纯函数，服务端/客户端通用）
+    quos-mapping.js                  # 服务类型映射（12 种服务类型，纯函数，服务端/客户端通用）
     quote-rates.js                   # 报价固定费率集中配置（保险 2.66 USD；前后夜默认 €120 兜底）
-    item-name.js                     # 统一英文名查找（AI nameEn → QUOS 标准 → 实体库）
+    item-name.js                     # 统一英文名查找（AI nameEn → 系统 标准 → 实体库）
     hotel-recommend.js               # 酒店推荐查询（按城市名/别名/城市码，返回评分≥7 参考酒店）
     geo.js                           # 距离计算（haversineKm）
     city-coords.js                   # 城市坐标查询 + 车程估算（EMPTY RUN 空驶公里数用，道路系数1.3）
@@ -80,7 +80,7 @@ itinerary = {
   id, name, tourCode, startDate, endDate, groupSize,
   days: [{
     id, dayNumber, cityId, cityName,
-    cityCode, countryCode,              // QUOS 城市/国家码（AI 输出或 getCityCode 兜底）
+    cityCode, countryCode,              // 系统 城市/国家码（AI 输出或 getCityCode 兜底）
     items: [{
       id, type, name, startTime, endTime, from, to,
       transportMode, price, priceUnit, quantity,
@@ -104,20 +104,20 @@ itinerary = {
 3. `importItinerary()` 写入 localStorage，同时种子化酒店实体；行程保留 `sourceText`（原文，供反馈重解析复用）
 4. 导入后人工检查发现问题 → 行程行 **🤖 反馈重解析** → 填反馈 → POST `/api/reparse-itinerary`（原文 + 反馈 + 上次结果）→ AI 修正后原地替换（`replaceItineraryContent`）
 
-## KT / QUOS 术语对照
+## 报价系统 术语对照
 
-用户的报价系统基于 KuoniTumlare 的 QUOS（引用系统），12 种服务类型：
+用户的报价系统基于 KuoniTumlare 的 系统（引用系统），12 种服务类型：
 HTL=Hotel, MTC=Motor Coach, GUI=Guide, RST=Restaurant, ENT=Entrance,
 FLT=Flight, DTR=Day Train, OTR=Overnight Train, DFR=Day Ferry,
 OFR=Overnight Ferry, LUG=Luggage, OTH=Others
 
-item types 已标注 QUOS 码：景点 Attraction (ENT)、交通 Transport (MTC)、住宿 Hotel (HTL) 等。
+item types 已标注 城市码：景点 Attraction (ENT)、交通 Transport (MTC)、住宿 Hotel (HTL) 等。
 
 KT 知识库位于 `/Users/michael/Projects/KT`（纯文档项目，非代码）。
 
 ## 用户工作流
 
-导入行程文件 → AI 解析为结构化行程（编号+名称）→ 隐藏免费项目 → 用收费项目列表填入 KT/QUOS 报价系统
+导入行程文件 → AI 解析为结构化行程（编号+名称）→ 隐藏免费项目 → 用收费项目列表填入 KT/报价系统
 
 ## 开发注意事项
 
@@ -127,11 +127,11 @@ KT 知识库位于 `/Users/michael/Projects/KT`（纯文档项目，非代码）
 - pdf2json 是唯一兼容 Turbopack 的 PDF 解析库（pdf-parse/pdfjs-dist 均有 worker 冲突）
 - Tailwind 4 使用 CSS-first 配置，无 `tailwind.config.js`
 - **纯函数库（quos-mapping / coach-plan / ldc-mapping / quote-rates / geo）不要加 `'use client'`**，服务端 route.js 才能复用；localStorage 访问一律 `typeof window` 守卫
-- **测试**：`npm test`（node:test，scripts/tests/）。改报价规则 / LDC 判定 / QUOS 映射后必须跑
+- **测试**：`npm test`（node:test，scripts/tests/）。改报价规则 / LDC 判定 / 系统 映射后必须跑
 - **城市/码表**：精选城市表在 `scripts/curated-cities.cjs`（中文→英文），两个构建脚本共用：`build-quos-cities.js` 用它给 quos-cities.json 加中文键（配合 `Cities.xlsx` + europe-travel.json），`build-city-hints.js` 用它生成 AI 提示码表 `city-hints.js`。想给某个城市加中文识别 → 改 `curated-cities.cjs`，再跑两个构建脚本
-  - **QUOS 码注意**：`Cities.xlsx` 里有的城市有「多个码」，其中部分是**内部/员工数据库专用码，不是 QUOS 码**，绝不能用于报价。已确认的：
-    - **塔林 Tallinn**：QUOS 码 = **`TLL`**；`TLX` 是描述公司员工的数据库专用码，**不要用**（只用 TLL）
-    - **万塔 Vantaa**：QUOS 码 = **`VAT`**（赫尔辛基机场城市），国家 FIN
+  - **城市码注意**：`Cities.xlsx` 里有的城市有「多个码」，其中部分是**内部/员工数据库专用码，不是 城市码**，绝不能用于报价。已确认的：
+    - **塔林 Tallinn**：城市码 = **`TLL`**；`TLX` 是描述公司员工的数据库专用码，**不要用**（只用 TLL）
+    - **万塔 Vantaa**：城市码 = **`VAT`**（赫尔辛基机场城市），国家 FIN
 - **AI 解析字段保持「有内容才填」**（prompt 规则 12 省略空字段，导入端 `makeItem()` 补默认值）——否则大行程输出超 token 上限被截断，报"AI 返回格式异常"（finish_reason=length）
 - **AI 识别持续优化闭环**（省 token 优先，改识别问题按此分流）：
   1. **城市名变体/中文名没匹配上** → 加 `quos-mapping.js` 的 `CITY_ALIASES`（如 圣特罗佩→Saint Tropez）；连字符/空格写法变体已被 `getCityCode` 归一化兜底自动覆盖
@@ -167,5 +167,5 @@ KT 知识库位于 `/Users/michael/Projects/KT`（纯文档项目，非代码）
 - **酒店推荐**：静态参考库在 `src/data/hotel-recommendations.js`（每城 2-3 家，Booking 评分≥7 + 欧元参考价，非实时）；查询走 `lib/hotel-recommend.js` 的 `recommendHotels(name, nameEn, limit, cityCode)`（中文/英文/别名/城市码均可命中，自动过滤评分<7）。想加城市 → 调研后直接编辑数据文件，或沿用 `scripts/merge-hotel-research.py` 合并子代理 JSON 输出；**UI 在 quos-list（行程详情按天）**
 - **MICE 特色活动**：活动目录在 `src/data/mice-activities.js`（由 `scripts/build-mice.js` 从 `../MICE/*.xlsx` 解析生成，**勿手改**）；查询走 `lib/mice.js`（`getAllMiceActivities` / `getMiceActivityById` / `filterMiceActivities` / `resolveCountry` 国家智能解析）；页面 `/mice`（列表+搜索+筛选）与 `/mice/[id]`（详情，含「复制到报价单」入口）。**扩充数据**：新国家活动 Excel（同列结构）放入 `../MICE/` 后重跑 `node scripts/build-mice.js` 自动并入；国家/标签/团型列表从数据自动生成。详见 `docs/mice.md`
 - **主按钮底色一律用 `var(--accent-strong)`**（不要 `--accent` 配白字：深色模式白字在 #2dd4bf 上仅 1.86:1）；改主题色 → `globals.css` token
-- **QUOS 行程详情**：勾选录入（按天/按类型）+ 底部合计行 + 移动端 CSV 导出；复制功能已移除
+- **行程详情**：勾选录入（按天/按类型）+ 底部合计行 + 移动端 CSV 导出；复制功能已移除
 - **JSON import**：纯 Node 环境（测试脚本）要求 `with { type: 'json' }` + 相对路径；Next 里两种写法都支持

@@ -1,14 +1,14 @@
 // 酒店参考数据：静态库（Booking 评分/欧元参考价，非实时）
 // 数据来源：联网调研整理（booking.com / Google Hotels / TripAdvisor 等），仅供报价参考
 // ⏸ 占位（2026-10-13，待录入）─────────────────────────────────────────
-// 「常用酒店库」并入本库 —— QUOS 团里已用过的酒店
+// 「常用酒店库」并入本库 —— 系统 团里已用过的酒店
 //   源：references/euro/常用酒店库-2026-10-13.md / .csv（8 国 / 39 家 / 51 晚）
 //   种子团：BJSGW53630（意大利 21D）、BJSGW53637（西/葡 22D）、BJSGW53638（法+卢/比/荷 18D）
 //   规则：入库前按 references/euro/inbox/hotels-inbox.md 查重、只认 Booking 评分、不补价
-//   归类：**「QUOS 资源」＝主源**（QUOS 团实际住店）；本文件（AI 推荐）＝**辅助扩展**（Michael 2026-10-13 定主次）
-//   落点：**以 euro 库为准** —— 直接在 euro 数据里落 QUOS 资源酒店；hotel list.xlsx 只是**导入方式之一**，非前置条件
-//   ⚠️ 代码待办（不影响占位）：现「QUOS 资源」标签仅由 hotel-prices.json（xlsx 生成）触发；
-//      若要把 QUOS 资源酒店直接写进 euro 数据也带上该标签，需扩展标签判定逻辑。
+//   归类：**「资源库」＝主源**（系统 团实际住店）；本文件（AI 推荐）＝**辅助扩展**（Michael 2026-10-13 定主次）
+//   落点：**以 euro 库为准** —— 直接在 euro 数据里落 资源库酒店；hotel list.xlsx 只是**导入方式之一**，非前置条件
+//   ⚠️ 代码待办（不影响占位）：现「资源库」标签仅由 hotel-prices.json（xlsx 生成）触发；
+//      若要把 资源库酒店直接写进 euro 数据也带上该标签，需扩展标签判定逻辑。
 //   状态：**先占位、内容不做**（Michael 2026-10-13）。本块仅占位，勿删。
 // ──────────────────────────────────────────────────────────────────────
 export default {
@@ -1721,7 +1721,7 @@ export default {
         name: "Alda Hotel Reykjavík", nameZh: "雷克雅未克阿尔达酒店", star: 4, rating: 9.2, priceEur: 116,
         area: "市中心主街 Laugavegur 66-68,哈尔格林姆斯教堂步行可达", near: "哈尔格林姆斯教堂 / 主街购物区",
         ratingSource: "ZenHotels(Booking 评论聚合)", sources: ["https://www.booking.com/hotel/is/alda-reykjavik.html", "https://www.zenhotels.com/hotel/en-de/iceland/reykjavik/mid8184554/alda_hotel_reykjavik/", "https://www.kayak.ie/Reykjavik-Hotels-Alda-Hotel-Reykjavik.2079688.ksp"], address: "", chain: "",
-        note: "QUOS 口径曾记 3★,现 Kayak/HotelsCombined 等均标 4★;评分 9.2 为 ZenHotels 聚合(2461 评,非 Booking 直读);€116 为 Kayak.ie 2客1房从价,旺季更高",
+        note: "系统 口径曾记 3★,现 Kayak/HotelsCombined 等均标 4★;评分 9.2 为 ZenHotels 聚合(2461 评,非 Booking 直读);€116 为 Kayak.ie 2客1房从价,旺季更高",
       },
       {
         name: "Apótek Hotel Reykjavík by Keahotels", nameZh: "凯亚阿坡泰克雷克雅未克酒店", star: 4, rating: 8.8, priceEur: 220,
@@ -2455,7 +2455,7 @@ export default {
     ],
   },
   "tallinn": {
-    name: "塔林", nameEn: "Tallinn", country: "EE", cityCode: "TLL", note: "爱沙尼亚首都。QUOS 码用 TLL（勿用 TLX）。数据源 OSM 2026-09-10；评分/价格待补。", hotels: [
+    name: "塔林", nameEn: "Tallinn", country: "EE", cityCode: "TLL", note: "爱沙尼亚首都。城市码用 TLL（勿用 TLX）。数据源 OSM 2026-09-10；评分/价格待补。", hotels: [
       { name: "Swissôtel", nameZh: "", star: 5, rating: 0, priceEur: 0, area: "", near: "", ratingSource: "", sources: ["https://www.openstreetmap.org/way/760064774"], address: "", chain: "", note: "" },
       { name: "Telegraaf", nameZh: "特勒格拉弗酒店-傲途格精选", star: 5, rating: 0, priceEur: 0, area: "Vene 9", near: "", ratingSource: "", sources: ["https://www.openstreetmap.org/node/60418749"], address: "", chain: "", note: "" },
       { name: "Centennial Nexus Hotel Tallinn", nameZh: "塔林百年纪念酒店", star: 4, rating: 0, priceEur: 0, area: "Endla 15", near: "", ratingSource: "", sources: ["https://www.openstreetmap.org/node/9647705340"], address: "", chain: "", note: "" },

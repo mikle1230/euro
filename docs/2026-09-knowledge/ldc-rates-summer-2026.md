@@ -7,15 +7,15 @@
 > ⚠️ 版本状态:2026-09-07 部门例会确认此表有**版本问题待更新**(Tony 去要新表);改代码前以最新版为准
 
 ## 图例(Legend / sheet2)
-- 🟢 绿:修改已更新进 QUOS
-- 🔴 红:建议修改、**尚未**更新进 QUOS
+- 🟢 绿:修改已更新进 系统
+- 🔴 红:建议修改、**尚未**更新进 系统
 - 🟣 紫:仅 guideline 文件的附加修改
 - ⚪ 灰:已移除
 - ❓ Pending:Separate rate for India/China market?
 
 ## 全表费率(Rates)
 
-| 区域 | 车型 | QUOS 代码 | 日费率(夏季) | 含餐 | Max km/d | 超公里 | EMPTY RUN | PRE/POST | 备注要点 |
+| 区域 | 车型 | 系统 代码 | 日费率(夏季) | 含餐 | Max km/d | 超公里 | EMPTY RUN | PRE/POST | 备注要点 |
 |---|---|---|---|---|---|---|---|---|---|
 | Western Europe Planning(西欧跨国) | NGS | IT ROM Through Coach (NGS) | **EUR 650** | 含 | 375km | €2/km | 0-350免;351-600=450;601-1000=800;1001-1400=1000;1401-1999=1500 | €120 | CN 特价;含司机餐/多数路桥/VAT(德国 VAT 除外);TL 不付时另加 |
 | Benelux(荷比卢) | GLS | NL AMS | **EUR 740** | 含 | 350km | €1.40 | 200-699=1ER;700-1674=2ER;1675+=3ER;境内无空驶;2个live days 1 full empty;3+ live days 起 PAR-AMS 550/PAR-BRU 450 | €135 | CN 特价;专业供应商 |

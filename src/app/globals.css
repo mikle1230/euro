@@ -1098,7 +1098,7 @@ body:has([data-skin="e"]) .instant-search-icon { display: none; }
    -------------------------------------------------------------
    与其它页同一套 token / 面板语言（无新增体系）：面板 = 纸底 + 左侧 6px 深墨边
    （设置页不属于任何国家，不借用国家色），面板头 = 标题 + 等宽编号 + 虚线分隔；
-   QUOS 排序行 = 纸底等宽码行。只改衣服：控件、字段与行为一个不动。
+   类型排序行 = 纸底等宽码行。只改衣服：控件、字段与行为一个不动。
    ============================================================= */
 [data-skin="e"] .e-page-head {
   display: flex;
@@ -1114,7 +1114,7 @@ body:has([data-skin="e"]) .instant-search-icon { display: none; }
   letter-spacing: 0.28em;
   color: var(--e-ink4);
 }
-/* QUOS 排序行 */
+/* 类型排序行 */
 [data-skin="e"] .e-quos-row {
   display: flex;
   align-items: center;

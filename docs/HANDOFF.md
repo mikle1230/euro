@@ -10,7 +10,7 @@
 
 ## 0. 项目一句话定位
 
-**Euro Atlas** — 欧洲地接社（KuoniTumlare / JTB）行程规划 + QUOS 报价工作台。
+**Euro Atlas** — 欧洲地接社（KuoniTumlare / JTB）行程规划 + 报价工作台。
 Next.js 16.3 App Router + Turbopack · Tailwind 4 · Leaflet · localStorage · DeepSeek AI 解析行程文件。
 
 ## 1. 记忆存在哪里（传递机制）
@@ -146,7 +146,7 @@ curl -I http://localhost:3000/images/cities/<id>.jpg   # 抽查 200
 
 - **景点富内容**：533 条全部补齐（`src/data/attraction-details.js`，含官网/简介/章节/参观指南），详情页全 200。
 - **图片体系**：三类图全部规范化，`images:check` 全 ✓。
-- **报价规则**：LDC 用车（THROUGH COACH / EMPTY RUN / PRE-POST / 接送机）、免费/收费判定、12 种 QUOS 类型映射，均已实现并有测试（54 通过）。
+- **报价规则**：LDC 用车（THROUGH COACH / EMPTY RUN / PRE-POST / 接送机）、免费/收费判定、12 种 服务类型映射，均已实现并有测试（54 通过）。
 - **酒店推荐**：静态参考库 `src/data/hotel-recommendations.js`（评分 ≥7 + 欧元参考价）。
 - **AI 解析**：文件上传 → `/api/parse-itinerary` → 自动导入 + 反馈重解析闭环。
 
@@ -157,7 +157,7 @@ curl -I http://localhost:3000/images/cities/<id>.jpg   # 抽查 200
 - `sips` 裁剪+缩放要**分步**执行（一条命令组合有坑）。
 - 纯函数库（quos-mapping / coach-plan / ldc-mapping / quote-rates / geo）**不要加 `'use client'`**；localStorage 访问用 `typeof window` 守卫。
 - 主按钮底色用 `var(--accent-strong)`（`--accent` 配白字深色模式对比度不足）。
-- 改报价规则 / LDC 判定 / QUOS 映射后必须跑 `npm test`。
+- 改报价规则 / LDC 判定 / 系统 映射后必须跑 `npm test`。
 
 ## 7. 工作流约定（用户确认 2026-08-18）
 
@@ -165,8 +165,8 @@ curl -I http://localhost:3000/images/cities/<id>.jpg   # 抽查 200
 - 若直连 GitHub 不稳（公司网络），push/pull 用 `git -c http.schannelCheckRevoke=false ...` 或 ghfast.top 镜像（`https://ghfast.top/https://github.com/mikle1230/euro.git`）。
 - 用户会持续更新 `hotel list.xlsx`（酒店 PP 价/星级/评分），更新后跑 `npm run build:hotels` 同步 `src/data/hotel-prices.json`；星级/评分补充表在 `scripts/hotel-extra-data.mjs`（xlsx 有值则优先）。
 - 补城市 → 改 `scripts/add-missing-cities.mjs` 重跑，再跑 `node scripts/build-city-coords.js`，并检查 `npm test` 的「数据漂移」用例（城市名变体走 `src/data/city-aliases.js`）。
-- **新增国家/城市自动带 QUOS 码**（用户口径 2026-08-18）：
+- **新增国家/城市自动带 城市码**（用户口径 2026-08-18）：
   - 城市码/国家码**运行时从 quos-cities.json 反查**（城市卡片显示三字码、国家卡片/详情页 hero 显示二字码），加入 europe-travel.json 后卡片自动显示，无需手工存码。
   - Cities.xlsx 表外城市（如以弗所）→ 补 `src/data/manual-codes.js`（`{ '中文名': { cityCode, countryCode } }`），getCityCode 自动兜底。
   - UI「添加城市」表单保存时自动反查码（查不到 toast 提示补码）；`add-missing-cities.mjs` 加城市时输出码校验。
-  - 首都行（国家详情页）同样带英文名 + QUOS 三字码。
+  - 首都行（国家详情页）同样带英文名 + 城市三字码。

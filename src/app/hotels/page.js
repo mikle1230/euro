@@ -54,7 +54,7 @@ function sortedHotels(hotels, sort) {
   return arr
 }
 
-// 列表 / 预览的价格：用过的 → QUOS 录入价（€/人）；备选 → hotel list 报价，其次参考价（€/晚）
+// 列表 / 预览的价格：用过的 → 报价录入价（€/人）；备选 → hotel list 报价，其次参考价（€/晚）
 function priceOf(h, cityCode) {
   if (h.used) {
     return h.lastPriceRaw

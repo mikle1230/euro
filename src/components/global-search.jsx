@@ -48,7 +48,7 @@ export default function GlobalSearch({ wide = false }) {
   const index = useMemo(() => {
     const items = []
 
-    // Countries（QUOS 国家二字码：取该国任一可解析城市的 countryCode 反查）
+    // Countries（系统 国家二字码：取该国任一可解析城市的 countryCode 反查）
     const countries = getAllCountries()
     countries.forEach((c) => {
       let quosCode = ''
@@ -67,7 +67,7 @@ export default function GlobalSearch({ wide = false }) {
       })
     })
 
-    // Cities（QUOS 城市三字码）
+    // Cities（系统 城市三字码）
     const cities = getAllCitiesWithCoords()
     cities.forEach((c) => {
       const cityInfo = getCityCode(c.name, c.nameEn)
@@ -130,7 +130,7 @@ export default function GlobalSearch({ wide = false }) {
         if (parentLow.includes(q)) score += 10
         if (typeLabel.includes(q)) score += 5
 
-        // QUOS 码匹配（如 PAR/VIE/FR/DE）：精确命中高权重，支持前缀/包含
+        // 城市码匹配（如 PAR/VIE/FR/DE）：精确命中高权重，支持前缀/包含
         if (quosLow === q) score += 40
         else if (quosLow.startsWith(q)) score += 20
         else if (quosLow.includes(q)) score += 10

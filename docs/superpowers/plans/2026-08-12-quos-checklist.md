@@ -1,10 +1,10 @@
-# QUOS Checklist View — Implementation Plan
+# 系统 Checklist View — Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build a compact QUOS checklist table view for efficient cross-reference data entry into the KT/QUOS quoting system.
+**Goal:** Build a compact 系统 checklist table view for efficient cross-reference data entry into the 报价系统 quoting system.
 
-**Architecture:** A new `quos-list.jsx` panel view renders a compact table (one row per item) with QUOS type codes, country/city codes, and bilingual item names. A shared `quos-mapping.js` library handles type mapping, city-code lookup, attraction English names, and sort-order persistence. City data is precompiled from KT's Cities.xlsx via a one-shot build script.
+**Architecture:** A new `service-list.jsx` panel view renders a compact table (one row per item) with 系统 type codes, country/city codes, and bilingual item names. A shared `service-mapping.js` library handles type mapping, city-code lookup, attraction English names, and sort-order persistence. City data is precompiled from KT's Cities.xlsx via a one-shot build script.
 
 **Tech Stack:** React (client component), localStorage (sort order + manual overrides), xlsx (build script only)
 
@@ -25,16 +25,16 @@
 |------|--------|---------------|
 | `scripts/build-quos-cities.js` | Create | One-shot: read Cities.xlsx + europe-travel.json → write quos-cities.json |
 | `src/data/quos-cities.json` | Create | Precompiled lookup: Chinese/English city name → { cityCode, countryCode } |
-| `src/data/quos-attractions.json` | Create | Precompiled from 巴黎景点.xlsx: Chinese name → QUOS standard English name |
-| `src/lib/quos-mapping.js` | Create | All QUOS logic: type mapping, city lookup, attraction EN name, sort order R/W |
-| `src/components/panel-views/quos-list.jsx` | Create | Table component: by-day / by-QUOS-type views, sort settings, dropdowns |
+| `src/data/quos-attractions.json` | Create | Precompiled from 巴黎景点.xlsx: Chinese name → 系统 standard English name |
+| `src/lib/service-mapping.js` | Create | All 系统 logic: type mapping, city lookup, attraction EN name, sort order R/W |
+| `src/components/panel-views/service-list.jsx` | Create | Table component: by-day / by-系统-type views, sort settings, dropdowns |
 | `src/components/panel-views/day-detail.jsx` | Modify | Add view toggle button (`📋 卡片` / `📊 清单`) in toolbar |
 | `src/app/api/parse-itinerary/route.js` | Modify | Add `transportSubtype` field to AI prompt |
 | `src/lib/itinerary-store.js` | Modify | Preserve `transportSubtype` in `importItinerary` |
 
 ---
 
-### Task 1: Build Script for QUOS Cities JSON
+### Task 1: Build Script for 系统 Cities JSON
 
 **Files:**
 - Create: `scripts/build-quos-cities.js`
@@ -164,26 +164,26 @@ Expected: both files present, quos-cities.json ~400-600KB
 
 ```bash
 git add scripts/build-quos-cities.js src/data/quos-cities.json src/data/quos-attractions.json
-git commit -m "feat: add QUOS cities/attractions data build script and precompiled JSON"
+git commit -m "feat: add 系统 cities/attractions data build script and precompiled JSON"
 ```
 
 ---
 
-### Task 2: QUOS Mapping Library
+### Task 2: 系统 Mapping Library
 
 **Files:**
-- Create: `src/lib/quos-mapping.js`
+- Create: `src/lib/service-mapping.js`
 
 **Interfaces:**
-- Produces: `getQUOSType(item)` → `{ code: string, label: string }`
+- Produces: `getSERVICEType(item)` → `{ code: string, label: string }`
 - Produces: `getCityCode(cityName)` → `{ cityCode: string, countryCode: string } | null`
 - Produces: `getAttractionNameEn(chineseName)` → `string`
-- Produces: `getQUOSOrder()` → `string[]` (12 codes)
-- Produces: `saveQUOSOrder(order: string[])` → `void`
-- Produces: `DEFAULT_QUOS_ORDER` — `string[]`
-- Produces: `QUOS_LABELS` — `{ [code]: string }`
+- Produces: `getSERVICEOrder()` → `string[]` (12 codes)
+- Produces: `saveSERVICEOrder(order: string[])` → `void`
+- Produces: `DEFAULT_SERVICE_ORDER` — `string[]`
+- Produces: `SERVICE_LABELS` — `{ [code]: string }`
 
-- [ ] **Step 1: Write `src/lib/quos-mapping.js`**
+- [ ] **Step 1: Write `src/lib/service-mapping.js`**
 
 ```js
 'use client'
@@ -191,14 +191,14 @@ git commit -m "feat: add QUOS cities/attractions data build script and precompil
 import quosCities from '@/data/quos-cities.json'
 import quosAttractions from '@/data/quos-attractions.json'
 
-// ---- QUOS Type Definitions ----
-export const DEFAULT_QUOS_ORDER = [
+// ---- 系统 Type Definitions ----
+export const DEFAULT_SERVICE_ORDER = [
   'HTL', 'MTC', 'ENT', 'RST', 'GUI',
   'FLT', 'DTR', 'OTR', 'DFR', 'OFR',
   'LUG', 'OTH',
 ]
 
-export const QUOS_LABELS = {
+export const SERVICE_LABELS = {
   HTL: 'Hotel',
   MTC: 'Motor Coach',
   ENT: 'Entrance',
@@ -213,10 +213,10 @@ export const QUOS_LABELS = {
   OTH: 'Others',
 }
 
-const QUOS_ORDER_KEY = 'euro-quos-order'
+const SERVICE_ORDER_KEY = 'euro-quos-order'
 
-// Map generic item type (+ transportMode/transportSubtype) to QUOS code
-export function getQUOSType(item) {
+// Map generic item type (+ transportMode/transportSubtype) to 系统 code
+export function getSERVICEType(item) {
   const type = item.type
 
   if (type === 'hotel') return { code: 'HTL', label: 'Hotel' }
@@ -255,7 +255,7 @@ export function getCityCode(cityName) {
   return quosCities[cityName.trim()] || null
 }
 
-// ---- Attraction English Name (QUOS standard) ----
+// ---- Attraction English Name (系统 standard) ----
 export function getAttractionNameEn(chineseName) {
   if (!chineseName) return ''
   // Priority 1: KT 巴黎景点.xlsx standard name
@@ -266,26 +266,26 @@ export function getAttractionNameEn(chineseName) {
 }
 
 // ---- Sort Order Persistence ----
-export function getQUOSOrder() {
-  if (typeof window === 'undefined') return DEFAULT_QUOS_ORDER
+export function getSERVICEOrder() {
+  if (typeof window === 'undefined') return DEFAULT_SERVICE_ORDER
   try {
-    const raw = localStorage.getItem(QUOS_ORDER_KEY)
+    const raw = localStorage.getItem(SERVICE_ORDER_KEY)
     if (raw) {
       const order = JSON.parse(raw)
       // Validate: must be an array of 12 valid codes
       if (Array.isArray(order) && order.length === 12 &&
-          order.every(c => DEFAULT_QUOS_ORDER.includes(c))) {
+          order.every(c => DEFAULT_SERVICE_ORDER.includes(c))) {
         return order
       }
     }
   } catch { /* ignore */ }
-  return DEFAULT_QUOS_ORDER
+  return DEFAULT_SERVICE_ORDER
 }
 
-export function saveQUOSOrder(order) {
+export function saveSERVICEOrder(order) {
   if (typeof window === 'undefined') return
   try {
-    localStorage.setItem(QUOS_ORDER_KEY, JSON.stringify(order))
+    localStorage.setItem(SERVICE_ORDER_KEY, JSON.stringify(order))
   } catch { /* ignore */ }
 }
 ```
@@ -301,8 +301,8 @@ Expected: build succeeds (no import errors for new files)
 - [ ] **Step 3: Commit**
 
 ```bash
-git add src/lib/quos-mapping.js
-git commit -m "feat: add QUOS mapping library (type mapping, city lookup, sort order)"
+git add src/lib/service-mapping.js
+git commit -m "feat: add 系统 mapping library (type mapping, city lookup, sort order)"
 ```
 
 ---
@@ -361,23 +361,23 @@ git commit -m "feat: add transportSubtype field for AI parsing and import"
 
 ---
 
-### Task 4: QUOS Checklist Table Component
+### Task 4: 系统 Checklist Table Component
 
 **Files:**
-- Create: `src/components/panel-views/quos-list.jsx`
+- Create: `src/components/panel-views/service-list.jsx`
 
 **Interfaces:**
 - Consumes: `itinerary` (same shape as DayDetail), `onItineraryChange`
-- Produces: self-contained view with by-day / by-type toggle, QUOS dropdowns, sort settings
+- Produces: self-contained view with by-day / by-type toggle, 系统 dropdowns, sort settings
 
-- [ ] **Step 1: Write `src/components/panel-views/quos-list.jsx`**
+- [ ] **Step 1: Write `src/components/panel-views/service-list.jsx`**
 
 ```jsx
 'use client'
 
 import { useState } from 'react'
 import { updateItem } from '@/lib/itinerary-store'
-import { getQUOSType, getCityCode, getAttractionNameEn, getQUOSOrder, saveQUOSOrder, DEFAULT_QUOS_ORDER, QUOS_LABELS } from '@/lib/quos-mapping'
+import { getSERVICEType, getCityCode, getAttractionNameEn, getSERVICEOrder, saveSERVICEOrder, DEFAULT_SERVICE_ORDER, SERVICE_LABELS } from '@/lib/service-mapping'
 import { getAllEntities } from '@/lib/entity-store'
 
 // ---- helpers ----
@@ -388,7 +388,7 @@ function isFreeItem(item) {
 }
 
 function getItemNameEn(item) {
-  // attractions: use QUOS standard first, then entity store
+  // attractions: use 系统 standard first, then entity store
   if (item.type === 'attraction') {
     const quosName = getAttractionNameEn(item.name)
     if (quosName) return quosName
@@ -401,7 +401,7 @@ function getItemNameEn(item) {
   return ''
 }
 
-// ---- QUOS Sort Settings Popup ----
+// ---- 系统 Sort Settings Popup ----
 function SortSettings({ order, onSave, onClose }) {
   const [items, setItems] = useState([...order])
 
@@ -419,7 +419,7 @@ function SortSettings({ order, onSave, onClose }) {
     setItems(next)
   }
 
-  const reset = () => setItems([...DEFAULT_QUOS_ORDER])
+  const reset = () => setItems([...DEFAULT_SERVICE_ORDER])
 
   return (
     <div
@@ -433,7 +433,7 @@ function SortSettings({ order, onSave, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>QUOS 类型排序</h3>
+          <h3 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>服务类型排序</h3>
           <button onClick={onClose} className="text-sm" style={{ color: 'var(--text-tertiary)' }}>✕</button>
         </div>
         <p className="text-xs mb-3" style={{ color: 'var(--text-tertiary)' }}>
@@ -447,7 +447,7 @@ function SortSettings({ order, onSave, onClose }) {
               style={{ background: 'var(--bg-surface)' }}
             >
               <span className="font-mono font-bold w-8" style={{ color: 'var(--accent)' }}>{code}</span>
-              <span className="flex-1" style={{ color: 'var(--text-primary)' }}>{QUOS_LABELS[code]}</span>
+              <span className="flex-1" style={{ color: 'var(--text-primary)' }}>{SERVICE_LABELS[code]}</span>
               <button
                 onClick={() => moveUp(idx)}
                 disabled={idx === 0}
@@ -468,7 +468,7 @@ function SortSettings({ order, onSave, onClose }) {
             重置默认
           </button>
           <button
-            onClick={() => { saveQUOSOrder(items); onSave(items); onClose() }}
+            onClick={() => { saveSERVICEOrder(items); onSave(items); onClose() }}
             className="flex-1 px-3 py-1.5 rounded-lg text-xs font-medium"
             style={{ background: 'var(--accent)', color: '#fff' }}
           >
@@ -481,11 +481,11 @@ function SortSettings({ order, onSave, onClose }) {
 }
 
 // ---- Main Table ----
-export default function QUOSList({ itinerary, onItineraryChange }) {
+export default function ServiceList({ itinerary, onItineraryChange }) {
   const [viewMode, setViewMode] = useState('by-day') // 'by-day' | 'by-type'
   const [hideFree, setHideFree] = useState(true)
   const [showSortSettings, setShowSortSettings] = useState(false)
-  const [quosOrder, setQUOSOrder] = useState(getQUOSOrder())
+  const [quosOrder, setSERVICEOrder] = useState(getSERVICEOrder())
 
   const refresh = () => {
     const raw = localStorage.getItem('euro-itineraries')
@@ -496,7 +496,7 @@ export default function QUOSList({ itinerary, onItineraryChange }) {
     }
   }
 
-  const handleQUOSChange = (dayId, itemId, newCode) => {
+  const handleSERVICEChange = (dayId, itemId, newCode) => {
     updateItem(itinerary.id, dayId, itemId, { quosOverride: newCode })
     refresh()
   }
@@ -506,8 +506,8 @@ export default function QUOSList({ itinerary, onItineraryChange }) {
   itinerary.days.forEach((day) => {
     day.items.forEach((item) => {
       if (hideFree && isFreeItem(item)) return
-      const autoQUOS = getQUOSType(item)
-      const effectiveQUOS = item.quosOverride || autoQUOS.code
+      const autoSERVICE = getSERVICEType(item)
+      const effectiveSERVICE = item.quosOverride || autoSERVICE.code
       const cityInfo = getCityCode(day.cityName)
       flatItems.push({
         ...item,
@@ -517,9 +517,9 @@ export default function QUOSList({ itinerary, onItineraryChange }) {
         cityCode: cityInfo?.cityCode || '',
         countryCode: cityInfo?.countryCode || '',
         cityUnmatched: !cityInfo,
-        quosCode: effectiveQUOS,
-        quosLabel: QUOS_LABELS[effectiveQUOS] || effectiveQUOS,
-        isAutoQUOS: !item.quosOverride,
+        quosCode: effectiveSERVICE,
+        quosLabel: SERVICE_LABELS[effectiveSERVICE] || effectiveSERVICE,
+        isAutoSERVICE: !item.quosOverride,
         nameEn: getItemNameEn(item),
       })
     })
@@ -534,15 +534,15 @@ export default function QUOSList({ itinerary, onItineraryChange }) {
       <td className="px-1.5 py-1 whitespace-nowrap">
         <select
           value={row.quosCode}
-          onChange={(e) => handleQUOSChange(row.dayId, row.id, e.target.value)}
+          onChange={(e) => handleSERVICEChange(row.dayId, row.id, e.target.value)}
           className="px-1 py-0.5 rounded text-xs font-mono font-bold border outline-none"
           style={{
-            background: row.isAutoQUOS ? 'var(--bg-surface)' : 'var(--accent-subtle)',
+            background: row.isAutoSERVICE ? 'var(--bg-surface)' : 'var(--accent-subtle)',
             borderColor: 'var(--border-color)',
             color: 'var(--text-primary)',
             width: 60,
           }}
-          title={row.isAutoQUOS ? '自动映射' : '手动覆盖'}
+          title={row.isAutoSERVICE ? '自动映射' : '手动覆盖'}
         >
           {quosOrder.map((code) => (
             <option key={code} value={code}>{code}</option>
@@ -599,7 +599,7 @@ export default function QUOSList({ itinerary, onItineraryChange }) {
     const sortedDays = [...itinerary.days].sort((a, b) => a.dayNumber - b.dayNumber)
     sortedDays.forEach((day) => {
       const dayItems = flatItems.filter((it) => it.dayId === day.id)
-      // Sort by QUOS order within day
+      // Sort by 系统 order within day
       dayItems.sort((a, b) => quosOrder.indexOf(a.quosCode) - quosOrder.indexOf(b.quosCode))
 
       const cityInfo = getCityCode(day.cityName)
@@ -647,7 +647,7 @@ export default function QUOSList({ itinerary, onItineraryChange }) {
       tableBody.push(
         <tr key={`sep-${code}`} className="border-b" style={{ borderColor: 'var(--border-color)' }}>
           <td colSpan={9} className="px-2 py-1.5 text-xs font-semibold" style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
-            {code} — {QUOS_LABELS[code]} ({items.length}项)
+            {code} — {SERVICE_LABELS[code]} ({items.length}项)
           </td>
         </tr>,
       )
@@ -720,7 +720,7 @@ export default function QUOSList({ itinerary, onItineraryChange }) {
           </colgroup>
           <thead className="sticky top-0 z-10" style={{ background: 'var(--bg-card)' }}>
             <tr className="border-b text-xs" style={{ borderColor: 'var(--border-color)' }}>
-              <th className="px-1.5 py-1.5 text-left font-semibold" style={{ color: 'var(--text-secondary)' }}>QUOS</th>
+              <th className="px-1.5 py-1.5 text-left font-semibold" style={{ color: 'var(--text-secondary)' }}>系统</th>
               <th className="px-1.5 py-1.5 text-center font-semibold" style={{ color: 'var(--text-secondary)' }}>国</th>
               <th className="px-1.5 py-1.5 text-center font-semibold" style={{ color: 'var(--text-secondary)' }}>城</th>
               <th className="px-1.5 py-1.5 text-left font-semibold" style={{ color: 'var(--text-secondary)' }}>项目</th>
@@ -749,7 +749,7 @@ export default function QUOSList({ itinerary, onItineraryChange }) {
       {showSortSettings && (
         <SortSettings
           order={quosOrder}
-          onSave={(newOrder) => setQUOSOrder(newOrder)}
+          onSave={(newOrder) => setSERVICEOrder(newOrder)}
           onClose={() => setShowSortSettings(false)}
         />
       )}
@@ -767,8 +767,8 @@ npm run build 2>&1 | tail -20
 - [ ] **Step 3: Commit**
 
 ```bash
-git add src/components/panel-views/quos-list.jsx
-git commit -m "feat: add QUOS checklist table component with by-day/by-type views"
+git add src/components/panel-views/service-list.jsx
+git commit -m "feat: add 系统 checklist table component with by-day/by-type views"
 ```
 
 ---
@@ -781,7 +781,7 @@ git commit -m "feat: add QUOS checklist table component with by-day/by-type view
 
 **Interfaces:**
 - Produces: `DayDetail` toolbar now has `[📋 卡片] [📊 清单]` toggle
-- Produces: `FloatingPanel` renders `QUOSList` when `view` is `'quos'`, passes `activeItinerary` as `itinerary` prop
+- Produces: `FloatingPanel` renders `ServiceList` when `view` is `'quos'`, passes `activeItinerary` as `itinerary` prop
 
 - [ ] **Step 1: Add view toggle to DayDetail toolbar**
 
@@ -794,20 +794,20 @@ Actually, re-reading the spec more carefully:
 > [📋 卡片] [📊 清单]   👁️隐藏免费  ⇲全部展开
 > ```
 
-So the toggle is in the DayDetail toolbar. When user clicks "清单", it switches to QUOSList. This means we need to add a state in DayDetail to flip between the card view and the list view, or make the parent (FloatingPanel) handle it.
+So the toggle is in the DayDetail toolbar. When user clicks "清单", it switches to ServiceList. This means we need to add a state in DayDetail to flip between the card view and the list view, or make the parent (FloatingPanel) handle it.
 
-Simplest approach: Add a `[📋 卡片] [📊 清单]` toggle in DayDetail's toolbar. When on "清单" mode, render `<QUOSList>` instead of the card-based day list. This keeps changes minimal.
+Simplest approach: Add a `[📋 卡片] [📊 清单]` toggle in DayDetail's toolbar. When on "清单" mode, render `<ServiceList>` instead of the card-based day list. This keeps changes minimal.
 
 Modify `day-detail.jsx`:
 
-1. Import QUOSList
+1. Import ServiceList
 2. Add `const [tableView, setTableView] = useState(false)` state  
 3. In the toolbar (after expandAll button), add the toggle
-4. After the toolbar, conditionally render: `tableView ? <QUOSList ... /> : <card-view>`
+4. After the toolbar, conditionally render: `tableView ? <ServiceList ... /> : <card-view>`
 
 ```jsx
 // In imports:
-import QUOSList from './quos-list'
+import ServiceList from './service-list'
 
 // In DayDetail component:
 const [tableView, setTableView] = useState(false)
@@ -840,9 +840,9 @@ const [tableView, setTableView] = useState(false)
 if (tableView) {
   return (
     <div className="p-3">
-      {/* Toolbar with toggle, then QUOSList */}
+      {/* Toolbar with toggle, then ServiceList */}
       ...
-      <QUOSList itinerary={itinerary} onItineraryChange={onItineraryChange} />
+      <ServiceList itinerary={itinerary} onItineraryChange={onItineraryChange} />
     </div>
   )
 }
@@ -856,7 +856,7 @@ Let me restructure: the toolbar should be shared, and only the content area swit
 
 Add import at top (line ~3, after other imports):
 ```jsx
-import QUOSList from './quos-list'
+import ServiceList from './service-list'
 ```
 
 Add state after `expandAll`:
@@ -901,7 +901,7 @@ npm run build 2>&1 | tail -20
 - [ ] **Step 4: Commit**
 
 ```bash
-git add src/components/panel-views/day-detail.jsx src/components/panel-views/quos-list.jsx
+git add src/components/panel-views/day-detail.jsx src/components/panel-views/service-list.jsx
 git commit -m "feat: add card/checklist view toggle in DayDetail toolbar"
 ```
 
@@ -915,9 +915,9 @@ After all tasks are complete:
 2. `node scripts/build-quos-cities.js` generates valid JSON files
 3. Import an itinerary → open DayDetail → toggle to checklist view
 4. By-day view: items grouped under day headers with city codes
-5. By-type view: items grouped by QUOS type, sorted per configured order
-6. QUOS type dropdown works — changing updates via `quosOverride`
+5. By-type view: items grouped by 系统 type, sorted per configured order
+6. 系统 type dropdown works — changing updates via `quosOverride`
 7. Sort settings modal opens, reorder works, saves to localStorage, persists on reload
 8. Hide free items toggle works in checklist view
 9. Unmatched city codes show red `--` with "未匹配城市代码" note in day header
-10. Bilingual names: QUOS standard names from 巴黎景点.xlsx appear, entity store fallback works
+10. Bilingual names: 系统 standard names from 巴黎景点.xlsx appear, entity store fallback works

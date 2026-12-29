@@ -41,7 +41,7 @@
 
 ## 已知修正(别录错)
 - **Hotel Kreuz by b_smart 在 Sachseln**(库码 SA3/CH),不在卢塞恩市区 —— 挂 Sachseln,勿挂 Lucerne。
-- 冰岛 **Hella / Vík í Mýrdal / Hof** 的 QUOS 码仍待 Michael 从 KT 系统确认,先跳过。
+- 冰岛 **Hella / Vík í Mýrdal / Hof** 的 城市码仍待 Michael 从 KT 系统确认,先跳过。
 
 ## 成本说明
 数据抓取为纯脚本(0 AI 成本)。本次集成请尽量少 token:直接读本文件 + JSON,勿通读全部知识文件。

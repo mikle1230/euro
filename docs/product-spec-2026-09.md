@@ -42,7 +42,7 @@
 - 死文件（无任何引入方）：`confirm-dialog.jsx`、`hotel-map.jsx`、`city-match.js`、`flags.js`、`use-is-mobile.js`（后者传递性死）；`modal.jsx` 传递性死；`floating-panel.jsx` / `panel-views/quos-list.jsx` 休眠（仅互相引用）。
 - ⚠️ **注意保留**：`road-distance.js` 被 `coach-plan.js` 依赖（`cfaa47b` 曾误判"零引用"），**不能删**；`page-hero.jsx` 仍被 3 个在用页面引用（P1 替换那三页时再删）。
 - `itinerary-store.js` **半活**（`/settings` 的导入导出在用）；`entity-store.js` 部分活（knowledge/global-search 在用）。
-- `quos-rows.js`(92) + 测试：是"排成 QUOS 顺序"的唯一实现，**界面不可达**；D1 之后它作为**契约参考实现**保留（不删）。
+- `quos-rows.js`(92) + 测试：是"排成 排序"的唯一实现，**界面不可达**；D1 之后它作为**契约参考实现**保留（不删）。
 
 ### 2.2 数据资产（真实计数）
 
@@ -74,13 +74,13 @@
 
 ### 3.1 Assumptions
 
-- A1 用户 = 1 人，桌面为主（QUOS 与 euro 并排双窗），高密度可接受。
+- A1 用户 = 1 人，桌面为主（系统与 euro 并排双窗），高密度可接受。
 - A2 D1 之后 euro 仍保留**单值复制**（点码牌复制 `CPH`）作为"查/看"的自然延伸；不做载荷串与预览条。
 - A3 数据缺口属内容运营，不进本次结构重构；MICE 缺图用"无图牌"兜住。
 
 ### 3.2 Unknowns
 
-- U1 QUOS 真实录入列序（周日核对时验证）—— 现在只影响 agent 层契约，不再阻塞 euro。
+- U1 系统 真实录入列序（周日核对时验证）—— 现在只影响 agent 层契约，不再阻塞 euro。
 - U2 MICE 在墙上的呈现强度：1,697 条 × 1 张图 → 可能只做"色块卡 + 名称"，不做图片主导。
 - U3 `city-hints.js`（146 条，零引用）是删是留：删前先确认它不含独有信息（`curated-cities.cjs` 是它的上游）。
 
@@ -90,7 +90,7 @@
 
 ```
 【三块拼图】
-  QUOS = 真源（合同价 / 规则 / Sales Sheet）  —— 只能人工核对
+  系统 = 真源（合同价 / 规则 / Sales Sheet）  —— 只能人工核对
   euro = 资料库 + 可视化（查 / 看）            —— 只读；不解析、不计算、不收集
   我(T) = 引擎 + 界面（解析行程 → 成本 → markup → 人等价 → 报价 + 抄写条）—— 移动端就是飞书
 ```

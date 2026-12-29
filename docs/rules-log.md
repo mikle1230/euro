@@ -67,7 +67,7 @@
 
 ## 2026-09-08 — LDC/用车知识纠偏核对(🟡待集中修改,暂不动代码)
 
-**来源**:Michael 提供 DeepSeek 版 QUOS 知识总结;T 以 euro 代码 + LDC Summer 2026 官方表 + Michael 口述逐条对照(euro 代码本身无此 bug,仅为知识校准;完整记录见 workspace references/euro/ldc-corrections-to-deepseek-20260908.md)
+**来源**:Michael 提供 DeepSeek 版 系统知识总结;T 以 euro 代码 + LDC Summer 2026 官方表 + Michael 口述逐条对照(euro 代码本身无此 bug,仅为知识校准;完整记录见 workspace references/euro/ldc-corrections-to-deepseek-20260908.md)
 **状态**:✅ 需求已确认 | **🛠️ 已实现(2026-09-09 A1:冰岛 IS→TEITUR 分支入 ldc-mapping.js)**;其余(ER 阶梯尾部等)仍待 LDC 新表核对
 
 ### 校准结论(对 euro 代码的影响)
@@ -198,7 +198,7 @@
 **状态**：🛠️ 已实现（`ldc-mapping.js` / `coach-plan.js`，`npm test` 84/84）
 
 ### 新形态 `ER_RULES[key].fixed`
-- `{ from, to, price, currency, note }`：城市对固定价，**QUOS 城市码**，双向各写一条（`fixedBoth` 展开）。
+- `{ from, to, price, currency, note }`：城市对固定价，**城市码**，双向各写一条（`fixedBoth` 展开）。
 - `{ liveDays, price, currency, note }`：按段内 live days 命中（西西里：2 live days → 1 empty）。
 - 命中优先级：**固定项 → 区域原有算法**（阶梯/次数/按公里）；缺城市码/天数或未命中 → 行为与加固定对之前**完全一致**。
 - `erPrice(ldc, km, ctx)` 新增 `ctx = { fromCode, toCode, liveDays }`；`makeEmptyRun` 用 `getCityCode` 解析段起止城市码并写入 `erFromCode/erToCode/erLiveDays`（OSRM 重算时复用）；返回增加 `currency`（固定项币种 → `item.currency`）。
@@ -226,7 +226,7 @@
 
 **状态**：🛠️ 已实现（`npm test` 105/105，`npm run build` 通过）
 **来源**：Michael 口径 —— 地图上的公里数一直是「直线 × 1.35」估算，要换成真实驾驶距离；路线要按天分段着色、城市点带天序号。
-**范围**：只做刀1（真实里程）+ 刀2（天序号徽章 + 线按天着色）；抽屉/详情面板（刀3/刀4）、酒店级坐标、渡轮段、QUOS 条目逻辑一律不碰。
+**范围**：只做刀1（真实里程）+ 刀2（天序号徽章 + 线按天着色）；抽屉/详情面板（刀3/刀4）、酒店级坐标、渡轮段、条目逻辑一律不碰。
 
 ### 改了哪些文件
 | 文件 | 改动 |
@@ -253,7 +253,7 @@
 ## 2026-09-18 — 段抽屉 + 行程条（刀3）
 
 **状态**：🛠️ 已实现（`npm test` 120/120，`npm run build` 通过，`npm run lint` 错误数与改动前持平；真机 Chromium 点击实测 42 项断言全过）
-**来源**：A 方案第三刀 —— 地图当主角、QUOS 条目降为「点开才看的详情」。
+**来源**：A 方案第三刀 —— 地图当主角、条目降为「点开才看的详情」。
 **范围**：① 底部行程条 day chips；② 点「地图某段」或「某天 chip」→ 左侧滑出抽屉（移动端 bottom sheet）；③ 地图按天分段的 polyline 可点击 + hover 反馈。
 **明确不做**：不改 `FloatingPanel` 默认展开/收起与宽度（刀4）；不碰 `api/*`、`ai-parse.js`、`prompt.js`、`road-distance.js`、`coach-plan.js`、`ldc-mapping.js` 的现有导出行为、`src/data/*`；不渡轮段、不做酒店级坐标、不做报价合理性对照。
 
@@ -261,7 +261,7 @@
 | 文件 | 改动 |
 |---|---|
 | `src/lib/day-route.js`（新） | 天 → 段派生（纯函数）：`buildDayPlans` 出当天各段 km/时长、当日累计、全行程累计、`dayDate`（出发日 = 第 1 天）、`canPlan`（点集 <2 点 = 本来就没有段）；`legsByDay`/`totalRouteLabel`/`formatDayRoute` |
-| `src/lib/quos-rows.js`（新） | **QUOS 条目派生唯一实现**：从 `quos-list.jsx` 抽出 `buildQuosRows`（含酒店归当晚过夜城市、cityCode 回退链、过滤）+ `quosSortKey`/`fmtPrice`/`rowsForDay`/`formatQuosRowsText` |
+| `src/lib/quos-rows.js`（新） | **条目派生唯一实现**：从 `quos-list.jsx` 抽出 `buildQuosRows`（含酒店归当晚过夜城市、cityCode 回退链、过滤）+ `quosSortKey`/`fmtPrice`/`rowsForDay`/`formatQuosRowsText` |
 | `src/components/day-strip.jsx`（新） | 底部行程条：`D1 奥斯陆` chips，当天多城合成一个 chip；选中高亮；行程为空不渲染 |
 | `src/components/segment-drawer.jsx`（新） | 段抽屉：桌面 `left:0, top:56, width:380`；移动端底部半屏；内容顺序 = 标题 `D2 · 9/18` → `起点 → 终点` → 各段 km/时长 + 当日/全程累计 → 分隔线 → `▸ 这段的报价条目`（默认折叠）→ `复制全部条目` / `全部条目 >` |
 | `src/components/map-core.jsx` | 段 polyline 挂 click（`onSegmentClick(dayNumber)`）+ hover 加粗（3→6px）；金色虚线叠加层 `interactive:false` 不抢点击；estimate 兜底与「计划未就绪」的直线也按天可点；map `click` → 关抽屉（排除 marker/popup pane 与非边界 SVG path） |

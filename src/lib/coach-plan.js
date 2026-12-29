@@ -1,4 +1,4 @@
-// 报价规则注入：在 AI 解析结果上，去掉城际 bus 项并注入 QUOS 报价项目
+// 报价规则注入：在 AI 解析结果上，去掉城际 bus 项并注入 报价项目
 // （旅行保险 / THROUGH COACH / EMPTY RUN 空驶 / 接机 MTC / PRE-POST NIGHT）。
 // 纯函数、无副作用，可运行于服务端 route.js 与客户端。
 // 费率常量集中在 ./quote-rates.js；EMPTY RUN 真实车程在 route.js 用 patchEmptyRunRoadKm 异步补全。
@@ -216,7 +216,7 @@ function makeThroughCoach(seg, ldc) {
 }
 
 // EMPTY RUN 按 LDC 表计价（ER_RULES）：固定金额 / 金额阶梯 / 次数×单价 / 按公里；返回 { price, label, currency? }
-// ctx = { fromCode, toCode, liveDays }：段起止城市码（QUOS 码）与段内 live days，用于命中固定金额型 ER。
+// ctx = { fromCode, toCode, liveDays }：段起止城市码（城市码）与段内 live days，用于命中固定金额型 ER。
 //   不给 ctx（拿不到城市码/天数）→ 不命中固定项，行为与加固定金额前完全一致（退回原有阶梯算法）。
 // 次数型（1ER/2ER）单次价 unit 表内未给 → price=0 只显示次数，待用户补充 unit 后自动计价
 function erPrice(ldc, km, ctx = {}) {
@@ -265,7 +265,7 @@ function erPrice(ldc, km, ctx = {}) {
 // liveDays：段内用天（固定金额型 ER 如西西里按 live days 命中）。
 function makeEmptyRun(firstCity, lastCity, ldc, liveDays = 0) {
   const km = estimateRoadKmFallback(firstCity, lastCity)
-  // 城市码（QUOS）：固定金额型 ER（ZRH-SMR / CPH-OSL / BCN-BCN / LON-LON 等）按码匹配
+  // 城市码（系统）：固定金额型 ER（ZRH-SMR / CPH-OSL / BCN-BCN / LON-LON 等）按码匹配
   const fromCode = getCityCode(firstCity)?.cityCode || ''
   const toCode = getCityCode(lastCity)?.cityCode || ''
   const er = erPrice(ldc, km, { fromCode, toCode, liveDays })
